@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="'Malgun Gothic','Apple SD Gothic Neo',sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d6336c"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1c7ed6"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="480" fill="#ffffff"/>
+  <line x1="480" y1="20" x2="480" y2="460" stroke="#dee2e6" stroke-width="2"/>
+
+  <!-- ===== 왼쪽 : 포물선 경로와 충돌 검사 ===== -->
+  <text x="20" y="36" font-size="18" font-weight="bold" fill="#212529">① 포물선 경로와 충돌 검사</text>
+
+  <!-- 바닥 · 벽 -->
+  <rect x="20" y="420" width="440" height="20" fill="#e9ecef"/>
+  <text x="30" y="435" font-size="12" fill="#495057">바닥</text>
+  <rect x="420" y="90" width="30" height="330" fill="#ced4da"/>
+  <text x="435" y="82" font-size="13" fill="#212529" text-anchor="middle">벽</text>
+
+  <!-- 총구 -->
+  <rect x="14" y="288" width="34" height="24" rx="4" fill="#495057"/>
+  <text x="16" y="332" font-size="13" fill="#212529">총구</text>
+  <line x1="40" y1="300" x2="76" y2="266" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="70" y="292" font-size="12" fill="#333333">발사 방향 · 속도</text>
+
+  <!-- 계산 구간 (선분) -->
+  <polyline points="40,300 100,242 160,208 220,198 280,212 340,250 400,312 420,341" fill="none" stroke="#1c7ed6" stroke-width="3"/>
+  <!-- 벽 뒤로 이어졌을 예측 구간 -->
+  <line x1="420" y1="341" x2="460" y2="398" stroke="#adb5bd" stroke-width="2" stroke-dasharray="5,4"/>
+  <circle cx="460" cy="398" r="4" fill="#ffffff" stroke="#adb5bd" stroke-width="2"/>
+
+  <!-- 시간 간격 점 -->
+  <g fill="#1c7ed6">
+    <circle cx="40" cy="300" r="5"/>
+    <circle cx="100" cy="242" r="5"/>
+    <circle cx="160" cy="208" r="5"/>
+    <circle cx="220" cy="198" r="5"/>
+    <circle cx="280" cy="212" r="5"/>
+    <circle cx="340" cy="250" r="5"/>
+    <circle cx="400" cy="312" r="5"/>
+  </g>
+  <text x="170" y="180" font-size="13" fill="#1c7ed6">일정 시간 간격으로 예측한 위치</text>
+  <text x="150" y="250" font-size="13" fill="#1c7ed6">점 사이마다 선분 충돌 검사</text>
+  <line x1="325" y1="246" x2="368" y2="280" stroke="#1c7ed6" stroke-width="1"/>
+
+  <!-- 맞은 지점 · 법선 -->
+  <circle cx="420" cy="341" r="7" fill="#d6336c"/>
+  <line x1="420" y1="341" x2="360" y2="341" stroke="#d6336c" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+  <text x="230" y="366" font-size="13" fill="#d6336c">맞은 지점 · 표면 법선</text>
+  <text x="200" y="386" font-size="12" fill="#d6336c">→ 착탄 효과의 위쪽을 법선에 맞춤</text>
+  <text x="200" y="404" font-size="12" fill="#d6336c">→ 이 지점에 청소 도장</text>
+  <text x="200" y="460" font-size="12" fill="#868e96">점선 : 계산 중단 (벽 관통 안 함)</text>
+
+  <!-- 중력 -->
+  <line x1="70" y1="90" x2="70" y2="140" stroke="#333333" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="80" y="120" font-size="12" fill="#333333">중력</text>
+
+  <!-- ===== 오른쪽 : 관 메시 구조 ===== -->
+  <text x="500" y="36" font-size="18" font-weight="bold" fill="#212529">② 관 메시 구조 (두 점 확대)</text>
+
+  <!-- 관 옆면 -->
+  <path d="M640,160 L820,160 A30,90 0 0 1 820,340 L640,340 A30,90 0 0 1 640,160 Z" fill="#e7f5ff" stroke="none"/>
+  <line x1="640" y1="160" x2="820" y2="160" stroke="#74c0fc" stroke-width="1.5"/>
+  <line x1="640" y1="340" x2="820" y2="340" stroke="#74c0fc" stroke-width="1.5"/>
+
+  <!-- 삼각형 2개 (a, b, c / b, d, c) -->
+  <polygon points="670,250 661,314 850,250" fill="#ffd8a8" stroke="#e8590c" stroke-width="1.5"/>
+  <polygon points="661,314 841,314 850,250" fill="#ffec99" stroke="#e8590c" stroke-width="1.5"/>
+  <text x="700" y="275" font-size="12" fill="#a33a00">삼각형 1</text>
+  <text x="760" y="305" font-size="12" fill="#a33a00">삼각형 2</text>
+
+  <!-- 고리 -->
+  <ellipse cx="640" cy="250" rx="30" ry="90" fill="none" stroke="#1c7ed6" stroke-width="2.5"/>
+  <ellipse cx="820" cy="250" rx="30" ry="90" fill="none" stroke="#1c7ed6" stroke-width="2.5"/>
+
+  <!-- 고리 정점 (8등분) -->
+  <g fill="#1864ab">
+    <circle cx="640" cy="160" r="4"/><circle cx="661" cy="186" r="4"/><circle cx="670" cy="250" r="4"/><circle cx="661" cy="314" r="4"/>
+    <circle cx="640" cy="340" r="4"/><circle cx="619" cy="314" r="4"/><circle cx="610" cy="250" r="4"/><circle cx="619" cy="186" r="4"/>
+    <circle cx="820" cy="160" r="4"/><circle cx="841" cy="186" r="4"/><circle cx="850" cy="250" r="4"/><circle cx="841" cy="314" r="4"/>
+    <circle cx="820" cy="340" r="4"/><circle cx="799" cy="314" r="4"/><circle cx="790" cy="250" r="4"/><circle cx="799" cy="186" r="4"/>
+  </g>
+
+  <!-- 경로 점 · 진행 방향 -->
+  <circle cx="640" cy="250" r="5" fill="#212529"/>
+  <circle cx="820" cy="250" r="5" fill="#212529"/>
+  <line x1="520" y1="250" x2="935" y2="250" stroke="#212529" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arrow)"/>
+  <text x="868" y="240" font-size="13" fill="#212529">진행 방향</text>
+  <text x="530" y="240" font-size="12" fill="#212529">경로 점</text>
+  <line x1="565" y1="244" x2="633" y2="250" stroke="#212529" stroke-width="1"/>
+
+  <!-- 바깥 법선 -->
+  <line x1="640" y1="160" x2="640" y2="112" stroke="#d6336c" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <line x1="820" y1="160" x2="820" y2="112" stroke="#d6336c" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <text x="652" y="122" font-size="13" fill="#d6336c">바깥 법선 (중심 → 정점)</text>
+
+  <!-- 라벨 -->
+  <text x="560" y="372" font-size="13" fill="#1c7ed6">진행 방향에 수직인 고리</text>
+  <text x="560" y="390" font-size="12" fill="#1c7ed6">정점을 같은 각도 간격으로 배치</text>
+  <text x="560" y="418" font-size="12" fill="#495057">· 이웃 고리의 같은 번호 정점끼리 사각형 → 삼각형 2개</text>
+  <text x="560" y="436" font-size="12" fill="#495057">· 삼각형은 앞면이 관 바깥을 향하는 순서로 연결</text>
+  <text x="560" y="454" font-size="12" fill="#495057">· 텍스처 가로 좌표 = 지나온 거리 → 무늬가 흐름</text>
+</svg>
