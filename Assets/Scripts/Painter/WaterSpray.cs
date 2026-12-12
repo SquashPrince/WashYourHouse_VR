@@ -20,6 +20,12 @@ public abstract class WaterSpray : MonoBehaviour
     public abstract void Play();
     public abstract void Stop();
 
+    // 지금 물을 쏘면 맞을 곳. 기본은 총구(끼운 노즐 끝 포함)에서 직선. 궤적이 다른 분사 방식은 재정의한다
+    public virtual bool TryGetAimHit(float maxDistance, LayerMask hitLayers, out RaycastHit hit)
+    {
+        return Physics.Raycast(Muzzle.position, Muzzle.forward, out hit, maxDistance, hitLayers, QueryTriggerInteraction.Ignore);
+    }
+
     public void AddPart(WashPart part)
     {
         if(_parts.Contains(part)) return;
