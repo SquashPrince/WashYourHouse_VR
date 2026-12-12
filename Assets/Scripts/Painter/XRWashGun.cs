@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class XRWashGun : MonoBehaviour
 {
-    [SerializeField] private WaterStream _waterStream;
+    [Tooltip("분사 방식. 포물선(WaterStream) 또는 파티클 충돌(ParticleSprayCleaner)을 연결한다")]
+    [SerializeField, FormerlySerializedAs("_waterStream")] private WaterSpray _waterSpray;
 
     [Header("Haptic")]
     [SerializeField] private bool _useHaptic = false;
@@ -44,12 +46,12 @@ public class XRWashGun : MonoBehaviour
     {
         if (isSpraying)
         {
-            _waterStream.Play();
+            _waterSpray.Play();
             _hapticTimer = 0;
         }
         else
         {
-            _waterStream.Stop();
+            _waterSpray.Stop();
         }
     }
 

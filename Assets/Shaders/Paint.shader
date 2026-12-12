@@ -2,7 +2,7 @@ Shader "Paint/Brush"
 {
     Properties
     {
-        [Toggle(_PAINT_UV2)] _UseUV2 ("Use UV2 (Lightmap UV)", Float) = 0
+        [Toggle(_USEUV2)] _UseUV2 ("Use UV2 (Lightmap UV)", Float) = 0
     }
     SubShader
     {
@@ -19,7 +19,9 @@ Shader "Paint/Brush"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma shader_feature_local _PAINT_UV2
+            // multi_compile 은 머티리얼 에셋에서 켜지 않은 버전도 빌드에 항상 넣는다.
+            // UV2 버전은 실행 중 머티리얼 사본에서만 켜므로, shader_feature 를 쓰면 빌드에서 빠질 수 있다.
+            #pragma multi_compile_local _ _USEUV2
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             // C#에서 cmd.SetGlobalXXX로 넣는 값 → CBUFFER 밖에 선언
@@ -27,6 +29,7 @@ Shader "Paint/Brush"
             float4 _BrushNormal;   // xyz = 맞은 면 노말, w = 뒷면 거르기 (0/1)
             float4 _BrushParams;   // x = hardness, y = strength
             float4 _BrushColor;
+            float4 _BrushAxis;     // xyz = 맞은 면 위의 좌우 방향(길이 1), w = 가로 비율 (1 = 원형)
 
             struct Attributes
             {
@@ -46,7 +49,7 @@ Shader "Paint/Brush"
             Varyings vert (Attributes v)
             {
                 Varyings o;
-            #if defined(_PAINT_UV2)
+            #if defined(_USEUV2)
                 float2 uv = v.uv1;
             #else
                 float2 uv = v.uv0;
@@ -71,7 +74,20 @@ Shader "Paint/Brush"
                 float strength = _BrushParams.y;
 
                 // ③ 이 텍셀이 브러시 중심에서 얼마나 떨어져 있나 (월드 거리)
-                float dist   = distance(i.positionWS, _BrushPos.xyz);
+                //    offset 은 중심 → 텍셀로 향하는 화살표(float3 = x,y,z 세 숫자)다.
+                float3 offset = i.positionWS - _BrushPos.xyz;
+
+                // ③-1 좌우로 긴 영역(타원) 만들기
+                //    dot(offset, axis) 는 화살표 중 "좌우 방향" 성분의 길이다.
+                //    그 성분만 가로 비율로 나누면, 좌우로는 비율만큼 멀리 떨어져도 가깝다고 판정되어
+                //    영역이 좌우로 늘어난다. 예) 비율 3 → 좌우 3m 떨어진 점을 1m 로 취급
+                //    좌우 방향이 (0,0,0) 이면 along 이 0 이 되어 지금까지와 같은 원형이 된다.
+                float  aspect = max(_BrushAxis.w, 0.001);   // 0 으로 나누기 방지
+                float  along  = dot(offset, _BrushAxis.xyz);
+                float3 rest   = offset - _BrushAxis.xyz * along;  // 좌우 성분을 뺀 나머지(앞뒤 · 위아래)
+                float  scaled = along / aspect;
+                float  dist   = sqrt(scaled * scaled + dot(rest, rest));
+
                 float amount = 1.0 - smoothstep(radius * hardness, radius, dist);
 
                 // ④ 반대쪽을 보는 면(얇은 벽 뒷면)은 칠하지 않음
