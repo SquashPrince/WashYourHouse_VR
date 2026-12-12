@@ -57,7 +57,8 @@ public class XRWashGun : MonoBehaviour
 
     private void UpdateHaptic()
     {
-        if (!_useHaptic || !_isTriggered) return;
+        // _useHaptic : 이 총이 진동을 쓰는지, GameSettings.UseHaptic : 플레이어가 설정창에서 켰는지
+        if (!_useHaptic || !GameSettings.UseHaptic || !_isTriggered) return;
 
         _hapticTimer -= Time.deltaTime;
 
