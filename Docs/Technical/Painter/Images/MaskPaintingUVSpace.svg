@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 540" width="1220" height="540" font-family="sans-serif">
+<rect x="0" y="0" width="1220" height="540" fill="#ffffff"/>
+<text x="610.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">UV 공간에 펼쳐 그리고, 실제 거리로 지운다</text>
+<text x="610.0" y="64" text-anchor="middle" font-size="14" fill="#4b5563">실제로 붙어 있는 두 면도 UV에서는 떨어진 조각이 된다. 실제 거리로 판정하면 두 조각이 함께 지워져 자국이 이어진다.</text>
+<defs><radialGradient id="g1"><stop offset="0" stop-color="#d6e8f4" stop-opacity="1"/><stop offset="0.55" stop-color="#d6e8f4" stop-opacity="1"/><stop offset="0.625" stop-color="#d6e8f4" stop-opacity="0.926"/><stop offset="0.700" stop-color="#d6e8f4" stop-opacity="0.741"/><stop offset="0.775" stop-color="#d6e8f4" stop-opacity="0.500"/><stop offset="0.850" stop-color="#d6e8f4" stop-opacity="0.259"/><stop offset="0.925" stop-color="#d6e8f4" stop-opacity="0.074"/><stop offset="1" stop-color="#d6e8f4" stop-opacity="0"/></radialGradient></defs>
+<text x="210" y="110" text-anchor="middle" font-size="16" fill="#1f2937" font-weight="bold">① 실제 공간 (3D)</text>
+<clipPath id="cf"><polygon points="90,250 270,250 270,420 90,420"/></clipPath><clipPath id="ct"><polygon points="90,250 270,250 340,180 160,180"/></clipPath>
+<polygon points="90,250 270,250 270,420 90,420" fill="#7a5a3a" stroke="#4b3621"/>
+<polygon points="90,250 270,250 340,180 160,180" fill="#8f6c49" stroke="#4b3621"/>
+<polygon points="270,250 340,180 340,350 270,420" fill="#5f452c" stroke="#4b3621"/>
+<g clip-path="url(#cf)"><circle cx="180" cy="250" r="60" fill="url(#g1)"/></g>
+<g clip-path="url(#ct)"><ellipse cx="180" cy="250" rx="60" ry="25.2" fill="url(#g1)"/></g>
+<circle cx="180" cy="250" r="60" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="180.0" y1="250.0" x2="240.0" y2="250.0" stroke="#d97706" stroke-width="1.5"/><path d="M231.9 253.9 L240.0 250.0 L231.9 246.1" fill="none" stroke="#d97706" stroke-width="1.5"/>
+<text x="210.0" y="244" text-anchor="middle" font-size="12" fill="#d97706" stroke="#ffffff" stroke-width="4" paint-order="stroke">radius</text>
+<line x1="60.0" y1="130.0" x2="176.0" y2="246.0" stroke="#2563eb" stroke-width="3"/><path d="M167.5 243.0 L176.0 246.0 L173.0 237.5" fill="none" stroke="#2563eb" stroke-width="3"/>
+<text x="62" y="122" text-anchor="start" font-size="13" fill="#2563eb">물줄기</text>
+<circle cx="180" cy="250" r="5" fill="#ef4444"/>
+<text x="130" y="400" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="bold">면 A</text>
+<text x="235" y="205" text-anchor="middle" font-size="14" fill="#ffffff" font-weight="bold">면 B</text>
+<text x="210" y="455" text-anchor="middle" font-size="13" fill="#374151">맞은 지점이 두 면의 모서리에 걸침</text>
+<text x="605.0" y="110" text-anchor="middle" font-size="16" fill="#1f2937" font-weight="bold">② 마스크 : 실제 거리로 판정 (현재)</text>
+<rect x="470" y="140" width="270" height="270" fill="#1f2937" stroke="#6b7280"/>
+<line x1="515.0" y1="140" x2="515.0" y2="410" stroke="#374151"/>
+<line x1="470" y1="185.0" x2="740" y2="185.0" stroke="#374151"/>
+<line x1="560.0" y1="140" x2="560.0" y2="410" stroke="#374151"/>
+<line x1="470" y1="230.0" x2="740" y2="230.0" stroke="#374151"/>
+<line x1="605.0" y1="140" x2="605.0" y2="410" stroke="#374151"/>
+<line x1="470" y1="275.0" x2="740" y2="275.0" stroke="#374151"/>
+<line x1="650.0" y1="140" x2="650.0" y2="410" stroke="#374151"/>
+<line x1="470" y1="320.0" x2="740" y2="320.0" stroke="#374151"/>
+<line x1="695.0" y1="140" x2="695.0" y2="410" stroke="#374151"/>
+<line x1="470" y1="365.0" x2="740" y2="365.0" stroke="#374151"/>
+<clipPath id="ca97472"><rect x="490" y="290" width="150" height="100"/></clipPath><clipPath id="cb97472"><rect x="635" y="160" width="90" height="90"/></clipPath>
+<rect x="490" y="290" width="150" height="100" fill="#7a5a3a" stroke="#4b3621"/>
+<rect x="635" y="160" width="90" height="90" fill="#8f6c49" stroke="#4b3621"/>
+<g clip-path="url(#ca97472)"><circle cx="565.0" cy="290" r="50" fill="url(#g1)"/></g>
+<g clip-path="url(#cb97472)"><circle cx="680.0" cy="250" r="42" fill="url(#g1)"/></g>
+<circle cx="565.0" cy="290" r="4" fill="#ef4444"/>
+<line x1="565.0" y1="290" x2="680.0" y2="250" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="565.0" y="378" text-anchor="middle" font-size="12" fill="#ffffff">조각 A (면 A)</text>
+<text x="680.0" y="178" text-anchor="middle" font-size="12" fill="#ffffff">조각 B (면 B)</text>
+<text x="603.0" y="276" text-anchor="end" font-size="11" fill="#fbbf24">실제로는 붙어 있는 곳</text>
+<text x="466" y="426" text-anchor="start" font-size="11" fill="#6b7280">(0,0)</text>
+<text x="744" y="134" text-anchor="end" font-size="11" fill="#6b7280">(1,1)</text>
+<text x="605.0" y="450" text-anchor="middle" font-size="13" fill="#374151">두 조각 모두 지워짐</text>
+<text x="605.0" y="470" text-anchor="middle" font-size="13" fill="#374151">→ 화면에서 자국이 이어짐</text>
+<text x="1015.0" y="110" text-anchor="middle" font-size="16" fill="#1f2937" font-weight="bold">③ 마스크 : UV 거리로 판정했다면</text>
+<rect x="880" y="140" width="270" height="270" fill="#1f2937" stroke="#6b7280"/>
+<line x1="925.0" y1="140" x2="925.0" y2="410" stroke="#374151"/>
+<line x1="880" y1="185.0" x2="1150" y2="185.0" stroke="#374151"/>
+<line x1="970.0" y1="140" x2="970.0" y2="410" stroke="#374151"/>
+<line x1="880" y1="230.0" x2="1150" y2="230.0" stroke="#374151"/>
+<line x1="1015.0" y1="140" x2="1015.0" y2="410" stroke="#374151"/>
+<line x1="880" y1="275.0" x2="1150" y2="275.0" stroke="#374151"/>
+<line x1="1060.0" y1="140" x2="1060.0" y2="410" stroke="#374151"/>
+<line x1="880" y1="320.0" x2="1150" y2="320.0" stroke="#374151"/>
+<line x1="1105.0" y1="140" x2="1105.0" y2="410" stroke="#374151"/>
+<line x1="880" y1="365.0" x2="1150" y2="365.0" stroke="#374151"/>
+<clipPath id="ca97472"><rect x="900" y="290" width="150" height="100"/></clipPath><clipPath id="cb97472"><rect x="1045" y="160" width="90" height="90"/></clipPath>
+<rect x="900" y="290" width="150" height="100" fill="#7a5a3a" stroke="#4b3621"/>
+<rect x="1045" y="160" width="90" height="90" fill="#8f6c49" stroke="#4b3621"/>
+<g clip-path="url(#ca97472)"><circle cx="975.0" cy="290" r="50" fill="url(#g1)"/></g>
+<circle cx="975.0" cy="290" r="4" fill="#ef4444"/>
+<line x1="975.0" y1="290" x2="1090.0" y2="250" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="975.0" cy="290" r="50" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+<path d="M1082.0 242 l16 16 m0 -16 l-16 16" stroke="#ef4444" stroke-width="3"/>
+<text x="975.0" y="378" text-anchor="middle" font-size="12" fill="#ffffff">조각 A (면 A)</text>
+<text x="1090.0" y="178" text-anchor="middle" font-size="12" fill="#ffffff">조각 B (면 B)</text>
+<text x="1013.0" y="276" text-anchor="end" font-size="11" fill="#fbbf24">실제로는 붙어 있는 곳</text>
+<text x="876" y="426" text-anchor="start" font-size="11" fill="#6b7280">(0,0)</text>
+<text x="1154" y="134" text-anchor="end" font-size="11" fill="#6b7280">(1,1)</text>
+<text x="1015.0" y="450" text-anchor="middle" font-size="13" fill="#374151">조각 B 는 UV에서 멀어 안 지워짐</text>
+<text x="1015.0" y="470" text-anchor="middle" font-size="13" fill="#374151">→ 모서리에서 자국이 끊김</text>
+<line x1="370.0" y1="300.0" x2="455.0" y2="300.0" stroke="#9ca3af" stroke-width="2"/><path d="M446.9 303.9 L455.0 300.0 L446.9 296.1" fill="none" stroke="#9ca3af" stroke-width="2"/>
+<text x="412" y="290" text-anchor="middle" font-size="12" fill="#6b7280">UV로 펼침</text>
+<text x="412" y="320" text-anchor="middle" font-size="11" fill="#6b7280">uv × 2 − 1</text>
+<rect x="60" y="498" width="26" height="16" fill="#7a5a3a"/><text x="94" y="511" text-anchor="start" font-size="13" fill="#374151">오염</text>
+<rect x="170" y="498" width="26" height="16" fill="#d6e8f4" stroke="#9ca3af"/><text x="204" y="511" text-anchor="start" font-size="13" fill="#374151">지워진 곳</text>
+<circle cx="310" cy="506" r="5" fill="#ef4444"/><text x="322" y="511" text-anchor="start" font-size="13" fill="#374151">맞은 지점</text>
+<line x1="420" y1="506" x2="450" y2="506" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/><text x="458" y="511" text-anchor="start" font-size="13" fill="#374151">브러시 범위 (radius)</text>
+<rect x="640" y="498" width="26" height="16" fill="#1f2937"/><text x="674" y="511" text-anchor="start" font-size="13" fill="#374151">UV가 없는 빈 영역</text>
+<text x="900" y="511" text-anchor="start" font-size="13" fill="#6b7280">펼친 텍셀마다 자기 실제 위치를 기억한다</text>
+</svg>

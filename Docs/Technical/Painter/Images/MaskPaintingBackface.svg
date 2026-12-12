@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 500" width="1150" height="500" font-family="sans-serif">
+<rect x="0" y="0" width="1150" height="500" fill="#ffffff"/>
+<text x="575.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">얇은 벽 뒷면은 지우지 않는다</text>
+<text x="575.0" y="64" text-anchor="middle" font-size="14" fill="#4b5563">브러시 범위가 벽 두께보다 커도, 맞은 면과 반대쪽을 보는 면은 거른다.</text>
+<text x="300" y="110" text-anchor="middle" font-size="16" fill="#1f2937" font-weight="bold">① 얇은 벽 단면</text>
+<rect x="290" y="130" width="36" height="270" fill="#d1d5db" stroke="#6b7280"/>
+<line x1="290" y1="130" x2="290" y2="400" stroke="#7a5a3a" stroke-width="8"/>
+<line x1="326" y1="130" x2="326" y2="400" stroke="#7a5a3a" stroke-width="8"/>
+<line x1="290" y1="193" x2="290" y2="337" stroke="#d6e8f4" stroke-width="8"/>
+<circle cx="290" cy="265" r="80" fill="#d97706" fill-opacity="0.08" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="326" y1="193.6" x2="326" y2="336.4" stroke="#7a5a3a" stroke-width="8"/>
+<line x1="332" y1="193.6" x2="332" y2="336.4" stroke="#ef4444" stroke-width="2" stroke-dasharray="3 3"/>
+<line x1="80.0" y1="170.0" x2="286.0" y2="262.0" stroke="#2563eb" stroke-width="3"/><path d="M277.0 262.3 L286.0 262.0 L280.2 255.1" fill="none" stroke="#2563eb" stroke-width="3"/>
+<text x="80" y="160" text-anchor="start" font-size="13" fill="#2563eb">물줄기</text>
+<circle cx="290" cy="265" r="5" fill="#ef4444"/>
+<line x1="290.0" y1="295.0" x2="230.0" y2="295.0" stroke="#16a34a" stroke-width="2.5"/><path d="M238.1 291.1 L230.0 295.0 L238.1 298.9" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+<text x="226" y="317" text-anchor="end" font-size="12" fill="#16a34a" stroke="#ffffff" stroke-width="4" paint-order="stroke">맞은 면 법선</text>
+<line x1="326.0" y1="295.0" x2="386.0" y2="295.0" stroke="#9333ea" stroke-width="2.5"/><path d="M377.9 298.9 L386.0 295.0 L377.9 291.1" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+<text x="390" y="317" text-anchor="start" font-size="12" fill="#9333ea">뒷면 법선</text>
+<text x="264" y="171" text-anchor="end" font-size="12" fill="#374151">앞면 : 같은 방향</text>
+<text x="264" y="189" text-anchor="end" font-size="12" fill="#16a34a" font-weight="bold">dot = 1 → 지움</text>
+<text x="352" y="171" text-anchor="start" font-size="12" fill="#374151">뒷면 : 반대 방향</text>
+<text x="352" y="189" text-anchor="start" font-size="12" fill="#9333ea" font-weight="bold">dot = −1 → 남김</text>
+<text x="340" y="371" text-anchor="start" font-size="12" fill="#ef4444">범위 안이지만 오염이 남는 구간</text>
+<text x="300" y="430" text-anchor="middle" font-size="12" fill="#6b7280">점선 원 : 브러시 범위 (radius)</text>
+<text x="890.0" y="110" text-anchor="middle" font-size="16" fill="#1f2937" font-weight="bold">② 면 방향 계수 facing</text>
+<rect x="720" y="140" width="340" height="220" fill="#f9fafb" stroke="#9ca3af"/>
+<polyline points="720.0,360.0 723.4,360.0 726.8,360.0 730.2,360.0 733.6,360.0 737.0,360.0 740.4,360.0 743.8,360.0 747.2,360.0 750.6,360.0 754.0,360.0 757.4,360.0 760.8,360.0 764.2,360.0 767.6,360.0 771.0,360.0 774.4,360.0 777.8,360.0 781.2,360.0 784.6,360.0 788.0,360.0 791.4,360.0 794.8,360.0 798.2,360.0 801.6,360.0 805.0,360.0 808.4,360.0 811.8,360.0 815.2,360.0 818.6,360.0 822.0,360.0 825.4,360.0 828.8,360.0 832.2,360.0 835.6,360.0 839.0,360.0 842.4,360.0 845.8,360.0 849.2,360.0 852.6,360.0 856.0,360.0 859.4,360.0 862.8,360.0 866.2,360.0 869.6,360.0 873.0,360.0 876.4,360.0 879.8,360.0 883.2,360.0 886.6,360.0 890.0,360.0 893.4,344.7 896.8,329.4 900.2,314.1 903.6,298.8 907.0,283.5 910.4,268.2 913.8,252.9 917.2,237.6 920.6,222.3 924.0,207.0 927.4,191.7 930.8,176.3 934.2,168.7 937.6,168.7 941.0,168.7 944.4,168.7 947.8,168.7 951.2,168.7 954.6,168.7 958.0,168.7 961.4,168.7 964.8,168.7 968.2,168.7 971.6,168.7 975.0,168.7 978.4,168.7 981.8,168.7 985.2,168.7 988.6,168.7 992.0,168.7 995.4,168.7 998.8,168.7 1002.2,168.7 1005.6,168.7 1009.0,168.7 1012.4,168.7 1015.8,168.7 1019.2,168.7 1022.6,168.7 1026.0,168.7 1029.4,168.7 1032.8,168.7 1036.2,168.7 1039.6,168.7 1043.0,168.7 1046.4,168.7 1049.8,168.7 1053.2,168.7 1056.6,168.7 1060.0,168.7" fill="none" stroke="#2563eb" stroke-width="3"/>
+<line x1="890.0" y1="140" x2="890.0" y2="360" stroke="#d1d5db" stroke-dasharray="3 3"/>
+<circle cx="720.0" cy="360.0" r="6" fill="#9333ea"/>
+<text x="730.0" y="348.0" text-anchor="start" font-size="12" fill="#9333ea" font-weight="bold">뒷면</text>
+<circle cx="890.0" cy="360.0" r="6" fill="#6b7280"/>
+<text x="900.0" y="348.0" text-anchor="start" font-size="12" fill="#6b7280" font-weight="bold">옆을 보는 면</text>
+<circle cx="1060.0" cy="168.7" r="6" fill="#16a34a"/>
+<text x="1050.0" y="156.69565217391303" text-anchor="end" font-size="12" fill="#16a34a" font-weight="bold">앞면</text>
+<text x="720.0" y="378" text-anchor="middle" font-size="12" fill="#6b7280">−1</text>
+<text x="890.0" y="378" text-anchor="middle" font-size="12" fill="#6b7280">0</text>
+<text x="1060.0" y="378" text-anchor="middle" font-size="12" fill="#6b7280">1</text>
+<text x="712" y="172.69565217391303" text-anchor="end" font-size="12" fill="#6b7280">1</text>
+<text x="712" y="364.0" text-anchor="end" font-size="12" fill="#6b7280">0</text>
+<text x="890.0" y="400" text-anchor="middle" font-size="12" fill="#6b7280">가로 : dot(표면 법선, 맞은 면 법선)</text>
+<text x="890.0" y="422" text-anchor="middle" font-size="13" fill="#374151">facing = saturate(dot × 4)</text>
+<text x="890.0" y="442" text-anchor="middle" font-size="12" fill="#6b7280">거의 옆을 보는 면부터 약해지고, 반대쪽 면은 0</text>
+<text x="575.0" y="480" text-anchor="middle" font-size="13" fill="#374151">amount = amount × lerp(1, facing, BackfaceCull)  │  처음 오염을 채울 때는 거르기를 끈다 (BackfaceCull = 0)</text>
+</svg>
