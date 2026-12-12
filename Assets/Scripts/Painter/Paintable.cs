@@ -1,38 +1,24 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 using Random = UnityEngine.Random;
+using static PaintShaderProperty;
 
 public class Paintable : MonoBehaviour
 {
-    private static readonly int DIRT_MASK_ID = Shader.PropertyToID("_DirtMask");
-    private static readonly int NOISE_BLEND_ID = Shader.PropertyToID("_NoiseBlend");
-    private static readonly int DIRT_OFFSET_ID = Shader.PropertyToID("_DirtOffset");
-    private static readonly int DIRT_OFFSET2_ID = Shader.PropertyToID("_DirtOffset2");
-    private static readonly int FLASH_AMOUNT_ID = Shader.PropertyToID("_FlashAmount");
-    private static readonly int BRUSH_POS_ID = Shader.PropertyToID("_BrushPos");
-    private static readonly int BRUSH_NORMAL_ID = Shader.PropertyToID("_BrushNormal");
-    private static readonly int BRUSH_PARAMS_ID = Shader.PropertyToID("_BrushParams");
-    private static readonly int BRUSH_COLOR_ID = Shader.PropertyToID("_BrushColor");
-    private static readonly int BRUSH_AXIS_ID = Shader.PropertyToID("_BrushAxis");
-
-    private const string USE_UV2_KEYWORD = "_USEUV2";
-    private const string USE_FLASH_KEYWORD = "_USEFLASH";
-
-    [SerializeField] private Material _brushMaterial;
-    [SerializeField] private int _textureSize = 1024;
-    [SerializeField] private bool _useUV2 = true;
-    [SerializeField] private Color _dirtValue = new Color(1, 1, 1, 1);
-    [SerializeField] private Color _cleanValue = new Color(0, 0, 0, 1);
-
-    [SerializeField] private float _progressCheckInterval;
-    [SerializeField, Range(0f, 1f)] private float _cleanPercent;
+    [SerializeField] private PaintableSettings _settings;
+    [SerializeField, Range(0.01f, 1f)] private float _cleanPercent;
+    [SerializeField, Range(0.01f, 1f)] private float _reachableRatio = 1f;
     [SerializeField, Range(0f, 1f)] private float _currentClean;
-    [SerializeField] private float _clearFlashTime;
+
+    private readonly List<Material> _surfaceMaterials = new();
 
     private Renderer _renderer;
-    private Material _surfaceMaterial;
+    private Material[] _materialInstances;
+    private int _subMeshCount;
+    private bool _isCleared;
     private RenderTexture _mask;
     private CommandBuffer _cmd;
 
@@ -40,7 +26,7 @@ public class Paintable : MonoBehaviour
     private float _progressCheckCurrent;
     private float _startAverage;
 
-    public RenderTexture Mask => _mask;   // 디버그용
+    public RenderTexture Mask => _mask;
     public float Progress => _currentClean;
     public bool IsCleanClear => _currentClean >= _cleanPercent;
     public event Action<Paintable> OnCleaned;
@@ -64,39 +50,45 @@ public class Paintable : MonoBehaviour
         _mask.Release();
         _cmd.Release();
 
-        if(_useUV2) Destroy(_brushMaterial);
-        Destroy(_surfaceMaterial);
+        foreach (Material instance in _materialInstances)
+        {
+            Destroy(instance);
+        }
     }
 
-    // axis : 맞은 면 위의 좌우 방향(길이 1), aspect : 좌우 방향 가로 비율. axis 가 (0,0,0) 이면 원형으로 칠한다
     public void Paint(Vector3 pos, Vector3 normal, float radius, float hardness, float strength, Vector3 axis = default, float aspect = 1f)
     {
+        if (_isCleared) return;
+
         _cmd.Clear();
         _cmd.SetRenderTarget(_mask);
         _cmd.SetGlobalVector(BRUSH_POS_ID, new Vector4(pos.x, pos.y, pos.z, radius));
         _cmd.SetGlobalVector(BRUSH_NORMAL_ID, new Vector4(normal.x, normal.y, normal.z, 1));
         _cmd.SetGlobalVector(BRUSH_AXIS_ID, new Vector4(axis.x, axis.y, axis.z, aspect));
         _cmd.SetGlobalVector(BRUSH_PARAMS_ID, new Vector4(hardness, strength, 0, 0));
-        _cmd.SetGlobalColor(BRUSH_COLOR_ID, _cleanValue);
-        _cmd.DrawRenderer(_renderer, _brushMaterial, 0, 0);
+        _cmd.SetGlobalColor(BRUSH_COLOR_ID, _settings.CleanValue);
+        for (int i = 0; i < _subMeshCount; i++)
+        {
+            _cmd.DrawRenderer(_renderer, _settings.BrushMaterial, i, 0);
+        }
 
         Graphics.ExecuteCommandBuffer(_cmd);
 
         _isDirty = true;
+        enabled = true;
     }
 
     private void SetPropertyUseUv2()
     {
-        if(!_useUV2) return;
+        if(!_settings.UseUV2) return;
 
 #if UNITY_EDITOR
         WarnMissingUv2();
 #endif
-
-        _brushMaterial = new Material(_brushMaterial);
-        _brushMaterial.EnableKeyword(USE_UV2_KEYWORD);
-
-        _surfaceMaterial.EnableKeyword(USE_UV2_KEYWORD);
+        foreach(Material subMat in _surfaceMaterials)
+        {
+            subMat.EnableKeyword(USE_UV2_KEYWORD);
+        }
     }
 
     private void InitPaint(Vector3 pos, Vector3 normal, float radius, float hardness, float strength)
@@ -107,8 +99,11 @@ public class Paintable : MonoBehaviour
         _cmd.SetGlobalVector(BRUSH_NORMAL_ID, new Vector4(normal.x, normal.y, normal.z, 0));
         _cmd.SetGlobalVector(BRUSH_AXIS_ID, new Vector4(0, 0, 0, 1));
         _cmd.SetGlobalVector(BRUSH_PARAMS_ID, new Vector4(hardness, strength, 0, 0));
-        _cmd.SetGlobalColor(BRUSH_COLOR_ID, _dirtValue);
-        _cmd.DrawRenderer(_renderer, _brushMaterial, 0, 0);
+        _cmd.SetGlobalColor(BRUSH_COLOR_ID, _settings.DirtValue);
+        for (int i = 0; i < _subMeshCount; i++)
+        {
+            _cmd.DrawRenderer(_renderer, _settings.BrushMaterial, i, 0);
+        }
         _cmd.GenerateMips(_mask);
         _cmd.RequestAsyncReadback(_mask, _mask.mipmapCount - 1, TextureFormat.RFloat, OnStartReadback);
 
@@ -117,17 +112,20 @@ public class Paintable : MonoBehaviour
 
     private void CheckInterval()
     {
-        if(_progressCheckInterval <= _progressCheckCurrent) return;
+        if(_settings.ProgressCheckInterval <= _progressCheckCurrent) return;
 
         _progressCheckCurrent += Time.deltaTime;
     }
 
     private void GetPaintProgress()
     {
-        if(_progressCheckInterval > _progressCheckCurrent) return;
+        if(_settings.ProgressCheckInterval > _progressCheckCurrent) return;
 
-        if(!_isDirty) return;
-
+        if (!_isDirty)
+        {
+            enabled = false;
+            return;
+        }
         _progressCheckCurrent = 0f;
 
         _cmd.Clear();
@@ -152,16 +150,19 @@ public class Paintable : MonoBehaviour
         if(_startAverage <= 0) return;
 
         float avg = request.GetData<float>()[0];
-        _currentClean = Mathf.Clamp01(1f - avg / _startAverage);
+        float cleaned = 1f - avg / _startAverage;
+        _currentClean = Mathf.Clamp01(cleaned / _reachableRatio);
 
         if(IsCleanClear) OnCleaned?.Invoke(this);
     }
 
     private void OnClearEffect(Paintable paintable)
     {
+        _isCleared = true;
+
         _cmd.Clear();
         _cmd.SetRenderTarget(_mask);
-        _cmd.ClearRenderTarget(false, true, _cleanValue);
+        _cmd.ClearRenderTarget(false, true, _settings.CleanValue);
         Graphics.ExecuteCommandBuffer(_cmd);
 
         StartCoroutine(ClearCleanRoutine());
@@ -172,45 +173,62 @@ public class Paintable : MonoBehaviour
         enabled = false;
 
         float flashTime = 0;
-        _surfaceMaterial.EnableKeyword(USE_FLASH_KEYWORD);
-        _surfaceMaterial.SetFloat(FLASH_AMOUNT_ID, 1f);
+        foreach (Material subMat in _surfaceMaterials)
+        {
+            subMat.EnableKeyword(USE_FLASH_KEYWORD);
+            subMat.SetFloat(FLASH_AMOUNT_ID, 1f);
+        }
 
-        while (_clearFlashTime >= flashTime)
+        while (_settings.ClearFlashTime >= flashTime)
         {
             yield return null;
 
             flashTime += Time.deltaTime;
-            float t = 1f - Mathf.Clamp01(flashTime / _clearFlashTime);
+            float t = 1f - Mathf.Clamp01(flashTime / _settings.ClearFlashTime);
 
-            _surfaceMaterial.SetFloat(FLASH_AMOUNT_ID, t);
+            foreach (Material subMat in _surfaceMaterials)
+            {
+                subMat.SetFloat(FLASH_AMOUNT_ID, t);
+            }
         }
 
-        _surfaceMaterial.SetFloat(FLASH_AMOUNT_ID, 0f);
-        _surfaceMaterial.DisableKeyword(USE_FLASH_KEYWORD);
+        foreach (Material subMat in _surfaceMaterials)
+        {
+            subMat.SetFloat(FLASH_AMOUNT_ID, 0f);
+            subMat.DisableKeyword(USE_FLASH_KEYWORD);
+        }
     }
 
 #if UNITY_EDITOR
-    // UV2가 없으면 메쉬 전체가 마스크의 한 점에 몰려 칠하기가 조용히 실패하므로 경고로 알린다
     private void WarnMissingUv2()
     {
         Mesh mesh = GetComponent<MeshFilter>().sharedMesh;
         if(mesh.HasVertexAttribute(VertexAttribute.TexCoord1)) return;
 
-        Debug.LogWarning($"[Paintable] {name} : 메쉬에 UV2(라이트맵 UV)가 없습니다. 모델 Import 설정에서 Generate Lightmap UVs 를 켜거나 Use UV2 를 꺼 주세요.", this);
+        Debug.LogWarning($"[Paintable] {name} : 메쉬에 UV2(라이트맵 UV)가 없습니다. 모델 Import 설정에서 Generate Lightmap UVs 를 켜거나 PaintableSettings 의 Use UV2 를 꺼 주세요.", this);
     }
 #endif
 
     private void CacheComponent()
     {
         _renderer = GetComponent<Renderer>();
-        _surfaceMaterial = _renderer.material;
+        _subMeshCount = GetComponent<MeshFilter>().sharedMesh.subMeshCount;
+        _materialInstances = _renderer.materials;
+
+        foreach (Material material in _materialInstances)
+        {
+            if (!material.HasProperty(DIRT_MASK_ID)) continue;
+
+            _surfaceMaterials.Add(material);
+        }
     }
 
     private void Init()
     {
         _cmd = new CommandBuffer() { name = "Paint" };
 
-        _mask = new RenderTexture(_textureSize, _textureSize, 0, RenderTextureFormat.RHalf, RenderTextureReadWrite.Linear)
+        int textureSize = GetTextureSize();
+        _mask = new RenderTexture(textureSize, textureSize, 0, RenderTextureFormat.RHalf, RenderTextureReadWrite.Linear)
         {
             filterMode = FilterMode.Bilinear,
             wrapMode = TextureWrapMode.Clamp,
@@ -221,19 +239,34 @@ public class Paintable : MonoBehaviour
 
         _cmd.Clear();
         _cmd.SetRenderTarget(_mask);
-        _cmd.ClearRenderTarget(false, true, _cleanValue);
+        _cmd.ClearRenderTarget(false, true, _settings.CleanValue);
         Graphics.ExecuteCommandBuffer(_cmd);
 
         SetPropertyUseUv2();
         InitPaint(transform.position, transform.forward, 1000f, 0.99f, 1f);
 
-        _surfaceMaterial.SetTexture(DIRT_MASK_ID, _mask);
+        foreach (Material subMat in _surfaceMaterials)
+        {
+            subMat.SetTexture(DIRT_MASK_ID, _mask);
 
-        _surfaceMaterial.SetFloat(NOISE_BLEND_ID, Random.Range(0.01f, 1f));
-        _surfaceMaterial.SetVector(DIRT_OFFSET_ID, new Vector4(Random.value, Random.value, 0, 0));
-        _surfaceMaterial.SetVector(DIRT_OFFSET2_ID, new Vector4(Random.value, Random.value, 0, 0));
+            subMat.SetFloat(NOISE_BLEND_ID, Random.Range(0.01f, 1f));
+            subMat.SetVector(DIRT_OFFSET_ID, new Vector4(Random.value, Random.value, 0, 0));
+            subMat.SetVector(DIRT_OFFSET2_ID, new Vector4(Random.value, Random.value, 0, 0));
+        }
 
         BindCleanedEvent();
+
+        enabled = false;
+    }
+
+    private int GetTextureSize()
+    {
+        Vector3 worldSize = _renderer.bounds.size;
+        float roughSize = 2 * ((worldSize.x * worldSize.y) + (worldSize.y * worldSize.z) + (worldSize.z * worldSize.x));
+        float texelCount = Mathf.Sqrt(roughSize) * _settings.TexelsPerMeter;
+        int result = Mathf.NextPowerOfTwo((int)texelCount);
+
+        return Mathf.Clamp(result, _settings.MinTextureSize, _settings.MaxTextureSize);
     }
 
     private void BindCleanedEvent() => OnCleaned += OnClearEffect;
