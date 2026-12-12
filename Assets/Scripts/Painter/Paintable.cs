@@ -15,6 +15,7 @@ public class Paintable : MonoBehaviour
     private static readonly int BRUSH_NORMAL_ID = Shader.PropertyToID("_BrushNormal");
     private static readonly int BRUSH_PARAMS_ID = Shader.PropertyToID("_BrushParams");
     private static readonly int BRUSH_COLOR_ID = Shader.PropertyToID("_BrushColor");
+    private static readonly int BRUSH_AXIS_ID = Shader.PropertyToID("_BrushAxis");
 
     private const string USE_UV2_KEYWORD = "_USEUV2";
     private const string USE_FLASH_KEYWORD = "_USEFLASH";
@@ -67,12 +68,14 @@ public class Paintable : MonoBehaviour
         Destroy(_surfaceMaterial);
     }
 
-    public void Paint(Vector3 pos, Vector3 normal, float radius, float hardness, float strength)
+    // axis : 맞은 면 위의 좌우 방향(길이 1), aspect : 좌우 방향 가로 비율. axis 가 (0,0,0) 이면 원형으로 칠한다
+    public void Paint(Vector3 pos, Vector3 normal, float radius, float hardness, float strength, Vector3 axis = default, float aspect = 1f)
     {
         _cmd.Clear();
         _cmd.SetRenderTarget(_mask);
         _cmd.SetGlobalVector(BRUSH_POS_ID, new Vector4(pos.x, pos.y, pos.z, radius));
         _cmd.SetGlobalVector(BRUSH_NORMAL_ID, new Vector4(normal.x, normal.y, normal.z, 1));
+        _cmd.SetGlobalVector(BRUSH_AXIS_ID, new Vector4(axis.x, axis.y, axis.z, aspect));
         _cmd.SetGlobalVector(BRUSH_PARAMS_ID, new Vector4(hardness, strength, 0, 0));
         _cmd.SetGlobalColor(BRUSH_COLOR_ID, _cleanValue);
         _cmd.DrawRenderer(_renderer, _brushMaterial, 0, 0);
@@ -102,6 +105,7 @@ public class Paintable : MonoBehaviour
         _cmd.SetRenderTarget(_mask);
         _cmd.SetGlobalVector(BRUSH_POS_ID, new Vector4(pos.x, pos.y, pos.z, radius));
         _cmd.SetGlobalVector(BRUSH_NORMAL_ID, new Vector4(normal.x, normal.y, normal.z, 0));
+        _cmd.SetGlobalVector(BRUSH_AXIS_ID, new Vector4(0, 0, 0, 1));
         _cmd.SetGlobalVector(BRUSH_PARAMS_ID, new Vector4(hardness, strength, 0, 0));
         _cmd.SetGlobalColor(BRUSH_COLOR_ID, _dirtValue);
         _cmd.DrawRenderer(_renderer, _brushMaterial, 0, 0);

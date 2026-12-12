@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class WaterStream : MonoBehaviour
+public class WaterStream : WaterSpray
 {
     private const int MAX_STAMPS_PER_FRAME = 64;
 
@@ -49,12 +49,12 @@ public class WaterStream : MonoBehaviour
     private void Update() => UpdateArc();
     private void OnDestroy() => Destroy(_tubeMesh);
 
-    public void Play()
+    public override void Play()
     {
         _isSpraying = true;
         _beam.Play();
     }
-    public void Stop()
+    public override void Stop()
     {
         _isSpraying = false;
         _hasLastPoint = false;
@@ -82,8 +82,8 @@ public class WaterStream : MonoBehaviour
         _points.Clear();
         _hasHit = false;
 
-        Vector3 start = transform.position;
-        Vector3 velocity = transform.forward * _speed;
+        Vector3 start = Muzzle.position;
+        Vector3 velocity = Muzzle.forward * (_speed * SpeedMultiplier);
         Vector3 gravity = Physics.gravity * _gravityScale;
 
         _points.Add(start);
@@ -121,17 +121,20 @@ public class WaterStream : MonoBehaviour
             return;
         }
 
-        float frameStrength = Mathf.Clamp01(_strength * Time.deltaTime);
+        float radius = _radius * RadiusMultiplier;
+        float frameStrength = Mathf.Clamp01(_strength * StrengthMultiplier * Time.deltaTime);
+        // 확산 노즐처럼 좌우로 긴 영역은 총의 좌우 방향을 맞은 면 위로 눕혀 기준으로 삼는다. 면과 평행하지 않으면 (0,0,0) 이 되어 원형으로 칠해진다
+        Vector3 axis = Vector3.ProjectOnPlane(Muzzle.right, _hit.normal).normalized;
 
         // 같은 대상을 이어서 맞히는 중일 때만 지난 지점부터 이어 칠한다 (다른 물체끼리 선이 이어지지 않게)
         Vector3 from = (_hasLastPoint && target == _lastTarget) ? _lastPoint : _hit.point;
-        float spacing = Mathf.Max(_radius * _stampSpacing, 0.001f);
+        float spacing = Mathf.Max(radius * _stampSpacing, 0.001f);
         int steps = Mathf.Clamp(Mathf.CeilToInt(Vector3.Distance(from, _hit.point) / spacing), 1, MAX_STAMPS_PER_FRAME);
 
         for (int i = 1; i <= steps; i++)
         {
             Vector3 stampPoint = Vector3.Lerp(from, _hit.point, i / (float)steps);
-            target.Paint(stampPoint, _hit.normal, _radius, _hardness, frameStrength);
+            target.Paint(stampPoint, _hit.normal, radius, _hardness, frameStrength, axis, Aspect);
         }
 
         _lastTarget = target;
