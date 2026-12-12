@@ -40,9 +40,6 @@
             "m_Id": "a78879b234e34b6aafa3dfc1847ffcbe"
         },
         {
-            "m_Id": "e903e0a4eb4941d6b9720f31187e68cd"
-        },
-        {
             "m_Id": "935ca2d48c4c45baa98b070ed2fdfce7"
         },
         {
@@ -97,6 +94,30 @@
     "m_CategoryData": [
         {
             "m_Id": "a2c30f9bee694f57a420c89c8c9f85df"
+        },
+        {
+            "m_Id": "885e008685594dd7ab58408a3206c518"
+        },
+        {
+            "m_Id": "9e4c55025a37445dacfcd5f6fa458a10"
+        },
+        {
+            "m_Id": "941006a0b4c744f18b3af145de323a14"
+        },
+        {
+            "m_Id": "90e025d2cb4e4dfd99a2451f756b6370"
+        },
+        {
+            "m_Id": "9d0ba888f5c14717a9cb3d0729466fe2"
+        },
+        {
+            "m_Id": "fc62948c1ff94945ab6371a5c3c60bf7"
+        },
+        {
+            "m_Id": "764fb8deade24d2395819890929b50ad"
+        },
+        {
+            "m_Id": "ed087951637044c28356e14550b12389"
         }
     ],
     "m_Nodes": [
@@ -2146,7 +2167,7 @@
     "m_Title": "Paint",
     "m_Position": {
         "x": -1753.0,
-        "y": 287.0001220703125
+        "y": 287.0
     }
 }
 
@@ -2933,8 +2954,8 @@
     "m_ObjectId": "12eec3e607e448e9a9f53c84c5fc6b07",
     "m_Title": "Normal",
     "m_Position": {
-        "x": 1138.0001220703125,
-        "y": -1497.0001220703125
+        "x": 1138.0,
+        "y": -1497.0
     }
 }
 
@@ -4202,8 +4223,8 @@
     "m_ObjectId": "2be7d62f2ea34f3eb2a7df71db0d2c05",
     "m_Title": "Base",
     "m_Position": {
-        "x": -1949.0003662109375,
-        "y": -242.00003051757813
+        "x": -1949.0,
+        "y": -242.0
     }
 }
 
@@ -7411,6 +7432,18 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "764fb8deade24d2395819890929b50ad",
+    "m_Name": "UV",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "b0b7f39519404b0e8e2ecdfe6eaa297f"
+        }
+    ]
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "76c4b39596d544849f5188933fe586a0",
     "m_Id": 5,
@@ -7579,8 +7612,8 @@
     "m_ObjectId": "790292e469544041a5697aa165e82dd1",
     "m_Title": "Occlusion",
     "m_Position": {
-        "x": 1552.0001220703125,
-        "y": 752.0000610351563
+        "x": 1552.0,
+        "y": 752.0
     }
 }
 
@@ -8306,6 +8339,21 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "885e008685594dd7ab58408a3206c518",
+    "m_Name": "기본값",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "d68964db65304c7bba67f5bc51ded019"
+        },
+        {
+            "m_Id": "0d1f18f4bf2743999e84acdc53b42a52"
+        }
+    ]
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.SubtractNode",
     "m_ObjectId": "89d4b486a36b44c8ba5a58e7b5ed449a",
     "m_Group": {
@@ -8433,9 +8481,24 @@
     "m_ObjectId": "8f936a2d0d6849eea70659ce60cbf4d2",
     "m_Title": "Flash",
     "m_Position": {
-        "x": 344.0000305175781,
+        "x": 344.0,
         "y": 1004.0
     }
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "90e025d2cb4e4dfd99a2451f756b6370",
+    "m_Name": "간접광",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "20eca2743d874f08bd623052cebbb38d"
+        },
+        {
+            "m_Id": "614d1a15678542c4acf21ac07d6185a2"
+        }
+    ]
 }
 
 {
@@ -8545,6 +8608,21 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "941006a0b4c744f18b3af145de323a14",
+    "m_Name": "노말",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "0ee1b9ad295d40309462c5fe20eb954b"
+        },
+        {
+            "m_Id": "83b146e01b3b4bae88eb4c706abf6eb0"
+        }
+    ]
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "9428ccdf44a4418db2700b73d336e85b",
     "m_Id": 1,
@@ -8599,7 +8677,7 @@
     "m_ObjectId": "9496a5b6e79e42849898f9089f3f8a11",
     "m_Title": "Dirt",
     "m_Position": {
-        "x": -1643.0001220703125,
+        "x": -1643.0,
         "y": 771.0
     }
 }
@@ -8908,8 +8986,8 @@
     "m_ObjectId": "9abc0e3751004d6486e0dfe75729d1c4",
     "m_Title": "UV",
     "m_Position": {
-        "x": -2219.000244140625,
-        "y": 286.0000305175781
+        "x": -2219.0,
+        "y": 286.0
     }
 }
 
@@ -8986,6 +9064,24 @@
         "w": 0.0
     },
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "9d0ba888f5c14717a9cb3d0729466fe2",
+    "m_Name": "발광",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "a50f154fc90445b994e2c94d532bf33b"
+        },
+        {
+            "m_Id": "3269dea5467a40aeb8afb80dbdfbbe27"
+        },
+        {
+            "m_Id": "9d48abe21137436bad49ab39ed6d2ede"
+        }
+    ]
 }
 
 {
@@ -9097,6 +9193,30 @@
         "w": 0.0
     },
     "m_LiteralMode": true
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "9e4c55025a37445dacfcd5f6fa458a10",
+    "m_Name": "금속성",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "7db72fd08ddf4a95a74dc5131e17b589"
+        },
+        {
+            "m_Id": "5591fb7ad8154de3ac6449141f2728f8"
+        },
+        {
+            "m_Id": "72fa37cd81b3450f97e47d2c0b64c28a"
+        },
+        {
+            "m_Id": "66e5d3a698f84241b4f5f5e88b5ac10a"
+        },
+        {
+            "m_Id": "80b6833819744110927bd06146e2eeca"
+        }
+    ]
 }
 
 {
@@ -9358,95 +9478,7 @@
     "m_Type": "UnityEditor.ShaderGraph.CategoryData",
     "m_ObjectId": "a2c30f9bee694f57a420c89c8c9f85df",
     "m_Name": "",
-    "m_ChildObjectList": [
-        {
-            "m_Id": "d68964db65304c7bba67f5bc51ded019"
-        },
-        {
-            "m_Id": "0d1f18f4bf2743999e84acdc53b42a52"
-        },
-        {
-            "m_Id": "7db72fd08ddf4a95a74dc5131e17b589"
-        },
-        {
-            "m_Id": "5591fb7ad8154de3ac6449141f2728f8"
-        },
-        {
-            "m_Id": "72fa37cd81b3450f97e47d2c0b64c28a"
-        },
-        {
-            "m_Id": "66e5d3a698f84241b4f5f5e88b5ac10a"
-        },
-        {
-            "m_Id": "80b6833819744110927bd06146e2eeca"
-        },
-        {
-            "m_Id": "0ee1b9ad295d40309462c5fe20eb954b"
-        },
-        {
-            "m_Id": "83b146e01b3b4bae88eb4c706abf6eb0"
-        },
-        {
-            "m_Id": "20eca2743d874f08bd623052cebbb38d"
-        },
-        {
-            "m_Id": "614d1a15678542c4acf21ac07d6185a2"
-        },
-        {
-            "m_Id": "b0b7f39519404b0e8e2ecdfe6eaa297f"
-        },
-        {
-            "m_Id": "1edae8ab62a04ec5bd05476bd6124d43"
-        },
-        {
-            "m_Id": "fd41b1a208ca4b358ca7f457091093b2"
-        },
-        {
-            "m_Id": "e903e0a4eb4941d6b9720f31187e68cd"
-        },
-        {
-            "m_Id": "d734276108f24e6a87a0f9e102d77ae3"
-        },
-        {
-            "m_Id": "935ca2d48c4c45baa98b070ed2fdfce7"
-        },
-        {
-            "m_Id": "31f58a03a2614a05ad02fe8ca3835309"
-        },
-        {
-            "m_Id": "cc7516c07e534962b3aade8f5869eddd"
-        },
-        {
-            "m_Id": "97160513ce914c14999f4bb39d00221a"
-        },
-        {
-            "m_Id": "1bb13296a6f64be9bc3b0dbe4087045c"
-        },
-        {
-            "m_Id": "a78879b234e34b6aafa3dfc1847ffcbe"
-        },
-        {
-            "m_Id": "8151c5cc8eae4bee9a53226d1f0898fe"
-        },
-        {
-            "m_Id": "60831b55d7c94479a2d500b08b681dd8"
-        },
-        {
-            "m_Id": "a926ebdeb7174838866c60752764c529"
-        },
-        {
-            "m_Id": "752bafd8886646f19ebfdfcf4625b2ca"
-        },
-        {
-            "m_Id": "a50f154fc90445b994e2c94d532bf33b"
-        },
-        {
-            "m_Id": "3269dea5467a40aeb8afb80dbdfbbe27"
-        },
-        {
-            "m_Id": "9d48abe21137436bad49ab39ed6d2ede"
-        }
-    ]
+    "m_ChildObjectList": []
 }
 
 {
@@ -10072,7 +10104,7 @@
     "m_DefaultRefNameVersion": 1,
     "m_RefNameGeneratedByDisplayName": "UseUV2",
     "m_DefaultReferenceName": "_USEUV2",
-    "m_OverrideReferenceName": "_PAINT_UV2",
+    "m_OverrideReferenceName": "_USEUV2",
     "m_GeneratePropertyBlock": false,
     "m_UseCustomSlotLabel": false,
     "m_CustomSlotLabel": "",
@@ -11218,7 +11250,7 @@
     "m_Title": "Metalic",
     "m_Position": {
         "x": 71.0,
-        "y": -675.0000610351563
+        "y": -675.0
     }
 }
 
@@ -12780,39 +12812,6 @@
 }
 
 {
-    "m_SGVersion": 1,
-    "m_Type": "UnityEditor.ShaderGraph.Internal.Vector2ShaderProperty",
-    "m_ObjectId": "e903e0a4eb4941d6b9720f31187e68cd",
-    "m_Guid": {
-        "m_GuidSerialized": "c2956185-368d-42f4-af38-181b0b81fec1"
-    },
-    "promotedFromAssetID": "",
-    "promotedFromCategoryName": "",
-    "promotedOrdering": -1,
-    "m_Name": "DirtMaskOffset",
-    "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "DirtMaskOffset",
-    "m_DefaultReferenceName": "_DirtMaskOffset",
-    "m_OverrideReferenceName": "",
-    "m_GeneratePropertyBlock": true,
-    "m_UseCustomSlotLabel": false,
-    "m_CustomSlotLabel": "",
-    "m_DismissedVersion": 0,
-    "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
-    "m_Hidden": false,
-    "m_PerRendererData": false,
-    "m_customAttributes": [],
-    "m_Value": {
-        "x": 1.0,
-        "y": 1.0,
-        "z": 0.0,
-        "w": 0.0
-    }
-}
-
-{
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "ebc29e748ac14e11a0fcc6468cb64f99",
@@ -12826,6 +12825,18 @@
     "m_DefaultValue": 1.0,
     "m_Labels": [],
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "ed087951637044c28356e14550b12389",
+    "m_Name": "색칠",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "1edae8ab62a04ec5bd05476bd6124d43"
+        }
+    ]
 }
 
 {
@@ -13352,6 +13363,51 @@
         "w": 0.0
     },
     "m_LiteralMode": false
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.CategoryData",
+    "m_ObjectId": "fc62948c1ff94945ab6371a5c3c60bf7",
+    "m_Name": "오염도",
+    "m_ChildObjectList": [
+        {
+            "m_Id": "fd41b1a208ca4b358ca7f457091093b2"
+        },
+        {
+            "m_Id": "d734276108f24e6a87a0f9e102d77ae3"
+        },
+        {
+            "m_Id": "935ca2d48c4c45baa98b070ed2fdfce7"
+        },
+        {
+            "m_Id": "31f58a03a2614a05ad02fe8ca3835309"
+        },
+        {
+            "m_Id": "cc7516c07e534962b3aade8f5869eddd"
+        },
+        {
+            "m_Id": "97160513ce914c14999f4bb39d00221a"
+        },
+        {
+            "m_Id": "1bb13296a6f64be9bc3b0dbe4087045c"
+        },
+        {
+            "m_Id": "a78879b234e34b6aafa3dfc1847ffcbe"
+        },
+        {
+            "m_Id": "8151c5cc8eae4bee9a53226d1f0898fe"
+        },
+        {
+            "m_Id": "60831b55d7c94479a2d500b08b681dd8"
+        },
+        {
+            "m_Id": "a926ebdeb7174838866c60752764c529"
+        },
+        {
+            "m_Id": "752bafd8886646f19ebfdfcf4625b2ca"
+        }
+    ]
 }
 
 {

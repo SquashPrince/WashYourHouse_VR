@@ -16,12 +16,12 @@ public class Paintable : MonoBehaviour
     private static readonly int BRUSH_PARAMS_ID = Shader.PropertyToID("_BrushParams");
     private static readonly int BRUSH_COLOR_ID = Shader.PropertyToID("_BrushColor");
 
-    private const string USE_UV2_KEYWORD = "_PAINT_UV2";
+    private const string USE_UV2_KEYWORD = "_USEUV2";
     private const string USE_FLASH_KEYWORD = "_USEFLASH";
 
     [SerializeField] private Material _brushMaterial;
     [SerializeField] private int _textureSize = 1024;
-    [SerializeField] private bool _useUV2 = false;
+    [SerializeField] private bool _useUV2 = true;
     [SerializeField] private Color _dirtValue = new Color(1, 1, 1, 1);
     [SerializeField] private Color _cleanValue = new Color(0, 0, 0, 1);
 
@@ -86,12 +86,14 @@ public class Paintable : MonoBehaviour
     {
         if(!_useUV2) return;
 
+#if UNITY_EDITOR
+        WarnMissingUv2();
+#endif
+
         _brushMaterial = new Material(_brushMaterial);
         _brushMaterial.EnableKeyword(USE_UV2_KEYWORD);
-        _brushMaterial.SetFloat(USE_UV2_KEYWORD, _useUV2 ? 1f : 0f);
 
         _surfaceMaterial.EnableKeyword(USE_UV2_KEYWORD);
-        _surfaceMaterial.SetFloat(USE_UV2_KEYWORD, _useUV2 ? 1f : 0f);
     }
 
     private void InitPaint(Vector3 pos, Vector3 normal, float radius, float hardness, float strength)
@@ -182,6 +184,17 @@ public class Paintable : MonoBehaviour
         _surfaceMaterial.SetFloat(FLASH_AMOUNT_ID, 0f);
         _surfaceMaterial.DisableKeyword(USE_FLASH_KEYWORD);
     }
+
+#if UNITY_EDITOR
+    // UV2가 없으면 메쉬 전체가 마스크의 한 점에 몰려 칠하기가 조용히 실패하므로 경고로 알린다
+    private void WarnMissingUv2()
+    {
+        Mesh mesh = GetComponent<MeshFilter>().sharedMesh;
+        if(mesh.HasVertexAttribute(VertexAttribute.TexCoord1)) return;
+
+        Debug.LogWarning($"[Paintable] {name} : 메쉬에 UV2(라이트맵 UV)가 없습니다. 모델 Import 설정에서 Generate Lightmap UVs 를 켜거나 Use UV2 를 꺼 주세요.", this);
+    }
+#endif
 
     private void CacheComponent()
     {
