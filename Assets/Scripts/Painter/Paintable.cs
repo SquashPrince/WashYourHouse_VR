@@ -9,6 +9,8 @@ using static PaintShaderProperty;
 public class Paintable : MonoBehaviour
 {
     [SerializeField] private PaintableSettings _settings;
+    // 총 위 UI 에 보여 줄 이름. 비우면 오브젝트 이름에서 번호를 뗀 이름을 쓴다
+    [SerializeField] private string _displayName;
     [SerializeField, Range(0.01f, 1f)] private float _cleanPercent;
     [SerializeField, Range(0.01f, 1f)] private float _reachableRatio = 1f;
     [SerializeField, Range(0f, 1f)] private float _currentClean;
@@ -28,8 +30,11 @@ public class Paintable : MonoBehaviour
 
     public RenderTexture Mask => _mask;
     public float Progress => _currentClean;
+    public float CleanPercent => _cleanPercent;
+    public string DisplayName => _displayName;
     public bool IsCleanClear => _currentClean >= _cleanPercent;
     public event Action<Paintable> OnCleaned;
+    public event Action<Paintable> OnProgressChanged;
 
     private void Awake()
     {
@@ -152,6 +157,7 @@ public class Paintable : MonoBehaviour
         float avg = request.GetData<float>()[0];
         float cleaned = 1f - avg / _startAverage;
         _currentClean = Mathf.Clamp01(cleaned / _reachableRatio);
+        OnProgressChanged?.Invoke(this);
 
         if(IsCleanClear) OnCleaned?.Invoke(this);
     }

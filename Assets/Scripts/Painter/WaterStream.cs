@@ -77,33 +77,45 @@ public class WaterStream : WaterSpray
 #endif
     }
 
+    // 물줄기와 같은 포물선으로 맞을 곳을 구한다 (거리 · 레이어는 물줄기 설정을 따른다)
+    public override bool TryGetAimHit(float maxDistance, LayerMask hitLayers, out RaycastHit hit)
+    {
+        return TraceArc(null, out hit);
+    }
+
     private void CalculateArc()
     {
         _points.Clear();
-        _hasHit = false;
+        _hasHit = TraceArc(_points, out _hit);
+    }
 
+    // points 가 있으면 지나간 점들을 채운다 (물줄기 메쉬용)
+    private bool TraceArc(List<Vector3> points, out RaycastHit hit)
+    {
         Vector3 start = Muzzle.position;
         Vector3 velocity = Muzzle.forward * (_speed * SpeedMultiplier);
         Vector3 gravity = Physics.gravity * _gravityScale;
+        Vector3 prev = start;
 
-        _points.Add(start);
+        points?.Add(start);
 
         for (int i = 1; i <= _maxSegments; i++)
         {
             float t = _timeStep * i;
-
             Vector3 next = start + (velocity * t) + (0.5f * gravity * t * t);
-            Vector3 prev = _points[_points.Count - 1];            
 
-            if (Physics.Linecast(prev, next, out _hit, _hitLayers, QueryTriggerInteraction.Ignore))
+            if (Physics.Linecast(prev, next, out hit, _hitLayers, QueryTriggerInteraction.Ignore))
             {
-                _points.Add(_hit.point);
-                _hasHit = true;
-                break;
+                points?.Add(hit.point);
+                return true;
             }
 
-            _points.Add(next);
+            points?.Add(next);
+            prev = next;
         }
+
+        hit = default;
+        return false;
     }
 
     private void PaintHit()
