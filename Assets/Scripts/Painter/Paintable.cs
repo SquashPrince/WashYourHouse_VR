@@ -83,6 +83,15 @@ public class Paintable : MonoBehaviour
         enabled = true;
     }
 
+    // 오염 발광 세기 (0 ~ 1). 오염이 남은 부분만 빛난다
+    public void SetGlowIntensity(float intensity)
+    {
+        foreach (Material subMat in _surfaceMaterials)
+        {
+            subMat.SetFloat(DIRT_GLOW_INTENSITY_ID, intensity);
+        }
+    }
+
     private void SetPropertyUseUv2()
     {
         if(!_settings.UseUV2) return;

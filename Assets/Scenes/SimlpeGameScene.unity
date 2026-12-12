@@ -15094,6 +15094,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6624565702731926347, guid: 5b6ea8797cbddec469b611f3d453b396, type: 3}
   m_PrefabInstance: {fileID: 449057816}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &452387936 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8104867933628518369, guid: 0d27b78dc31c2cf42b2436aac7204ef9, type: 3}
+  m_PrefabInstance: {fileID: 7774784279892579557}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f32a96b94331fd0409192975f85a56db, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunProgressDisplay
 --- !u!1001 &453459939
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25975,6 +25986,74 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9097807675274833806, guid: 1d6b0040636ddd543b487ed8dbf1caeb, type: 3}
   m_PrefabInstance: {fileID: 983134548}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &771003536
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 771003538}
+  - component: {fileID: 771003537}
+  m_Layer: 0
+  m_Name: DirtGlow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &771003537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771003536}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34cc5bb49ac46ce4887e48428b9dd478, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DirtGlow
+  _glowAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: Dirt Glow
+      m_Type: 1
+      m_ExpectedControlType: 
+      m_Id: 1d143ca0-6ec8-42ed-be19-6cf774ff665b
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings:
+      - m_Name: 
+        m_Id: bd5d04b9-cc14-48c2-a873-0abc0be2cce8
+        m_Path: <XRController>{RightHand}/secondaryButton
+        m_Interactions: 
+        m_Processors: 
+        m_Groups: 
+        m_Action: Dirt Glow
+        m_Flags: 0
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  _gunDisplay: {fileID: 452387936}
+  _glowColor: {r: 4, g: 0.78431374, b: 0, a: 1}
+  _holdTime: 3
+  _fadeTime: 0.3
+--- !u!4 &771003538
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 771003536}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &773908061
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -99792,6 +99871,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 706082792}
+  - {fileID: 771003538}
   - {fileID: 1882984595}
   - {fileID: 4499891705605599196}
   - {fileID: 7774784279892579557}

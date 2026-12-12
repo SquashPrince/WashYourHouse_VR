@@ -27,6 +27,9 @@ public class GunProgressDisplay : MonoBehaviour
     [SerializeField] private TMP_Text _percentLabel;
     [SerializeField] private Image _fill;
 
+    // 지금 조준하고 있는 대상. 총을 들지 않았거나 대상이 없으면 null
+    public Paintable CurrentTarget => _shownTarget;
+
     private float _checkTimer;
     private Paintable _shownTarget;
     private int _shownPercent = -1;
