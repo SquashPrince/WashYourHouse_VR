@@ -18,6 +18,10 @@ public static class PaintShaderProperty
     public static readonly int DIRT_OFFSET2_ID = Shader.PropertyToID("_DirtOffset2");
     public static readonly int FLASH_AMOUNT_ID = Shader.PropertyToID("_FlashAmount");
 
+    // 오염 발광. 세기는 머티리얼마다(Per Material), 색은 전역(Global)
+    public static readonly int DIRT_GLOW_INTENSITY_ID = Shader.PropertyToID("_DirtGlowIntensity");
+    public static readonly int DIRT_GLOW_COLOR_ID = Shader.PropertyToID("_DirtGlowColor");
+
     public const string USE_UV2_KEYWORD = "_USEUV2";
     public const string USE_FLASH_KEYWORD = "_USEFLASH";
 }
