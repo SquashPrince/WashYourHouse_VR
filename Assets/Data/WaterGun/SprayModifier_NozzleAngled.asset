@@ -13,6 +13,11 @@ MonoBehaviour:
   m_Name: SprayModifier_NozzleAngled
   m_EditorClassIdentifier: Assembly-CSharp::SprayModifier
   _speed: 1
-  _radius: 1.1
-  _strength: 1.1
+  _radius: 1
+  _strength: 1
   _aspect: 1
+  _particleRate: 1
+  _nonFabricStrength: 1
+  _canCleanFabric: 0
+  _canCleanGrime: 0
+  _canCleanPremium: 0
