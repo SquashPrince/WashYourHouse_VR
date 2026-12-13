@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SprayModifier
   _speed: 1
   _radius: 1
-  _strength: 1.3
+  _strength: 2
   _aspect: 1
+  _canCleanFabric: 0

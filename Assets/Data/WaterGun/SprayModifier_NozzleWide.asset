@@ -12,7 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5261315e6a32134392db905348e0df3, type: 3}
   m_Name: SprayModifier_NozzleWide
   m_EditorClassIdentifier: Assembly-CSharp::SprayModifier
-  _speed: 1
-  _radius: 1.6
-  _strength: 1
+  _speed: 0.9
+  _radius: 1.8
+  _strength: 0.8
   _aspect: 1
+  _particleRate: 0.75
+  _nonFabricStrength: 1
+  _canCleanFabric: 0
+  _canCleanGrime: 0
+  _canCleanPremium: 0

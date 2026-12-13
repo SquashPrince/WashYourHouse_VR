@@ -16,11 +16,16 @@ public class WashPart : MonoBehaviour
     public WashPartType Type => _type;
     public SprayModifier Modifier => _modifier;
     public Transform Tip => _tip;
+    // 총의 분사에 연결된 상태인지 (총 · 총에 끼운 랜스에 장착). 보관대에 꽂혀 있을 때는 false
+    public bool IsAttached => _attachedSpray != null;
+
+    private WaterSpray _attachedSpray;
     // 노즐과 랜스가 함께 끼워지면 노즐 끝에서 물이 나가도록 노즐을 우선한다
     public int TipPriority => _type == WashPartType.Nozzle ? NOZZLE_TIP_PRIORITY : LANCE_TIP_PRIORITY;
 
     public void Attach(WaterSpray spray)
     {
+        _attachedSpray = spray;
         spray.AddPart(this);
 
         foreach (WashPartSocket socket in _childSockets)
@@ -38,5 +43,6 @@ public class WashPart : MonoBehaviour
         }
 
         spray.RemovePart(this);
+        _attachedSpray = null;
     }
 }

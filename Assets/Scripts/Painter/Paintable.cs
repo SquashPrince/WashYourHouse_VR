@@ -15,6 +15,9 @@ public class Paintable : MonoBehaviour
     [SerializeField, Range(0.01f, 1f)] private float _reachableRatio = 1f;
     [SerializeField, Range(0f, 1f)] private float _currentClean;
 
+    [Header("Surface")]
+    [SerializeField] private SurfaceType _surfaceType = SurfaceType.Normal;
+
     private readonly List<Material> _surfaceMaterials = new();
 
     private Renderer _renderer;
@@ -33,6 +36,7 @@ public class Paintable : MonoBehaviour
     public float CleanPercent => _cleanPercent;
     public string DisplayName => _displayName;
     public bool IsCleanClear => _currentClean >= _cleanPercent;
+    public SurfaceType SurfaceType => _surfaceType;
     public event Action<Paintable> OnCleaned;
     public event Action<Paintable> OnProgressChanged;
 
@@ -59,6 +63,22 @@ public class Paintable : MonoBehaviour
         {
             Destroy(instance);
         }
+    }
+
+    // 이 분사(끼운 파츠)로 닦을 수 있는지. 닦을 수 없으면 그 이유
+    public CleanBlock GetCleanBlock(WaterSpray spray)
+    {
+        if(_surfaceType == SurfaceType.Fabric && !spray.CanCleanFabric) return CleanBlock.NeedFabricNozzle;
+        if(_surfaceType == SurfaceType.Grime && !spray.CanCleanGrime) return CleanBlock.NeedGrimeNozzle;
+        if(_surfaceType == SurfaceType.Premium && !spray.CanCleanPremium) return CleanBlock.NeedPremiumDetergent;
+
+        return CleanBlock.None;
+    }
+
+    // 표면에 따라 세기에 더 곱하는 배율. 천 전용 파츠(미스트)는 천이 아닌 표면에서 약해진다
+    public float GetStrengthScale(WaterSpray spray)
+    {
+        return _surfaceType == SurfaceType.Fabric ? 1f : spray.NonFabricStrengthMultiplier;
     }
 
     public void Paint(Vector3 pos, Vector3 normal, float radius, float hardness, float strength, Vector3 axis = default, float aspect = 1f)

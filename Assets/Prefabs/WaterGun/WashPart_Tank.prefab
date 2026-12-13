@@ -1856,7 +1856,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WashPart
   _type: 2
-  _modifier: {fileID: 11400000, guid: aab2f9e5318be474aa19bf45a62a70aa, type: 2}
+  _modifier: {fileID: 11400000, guid: 20233ed5c656405bb0ce879731e696d3, type: 2}
   _tip: {fileID: 0}
   _childSockets: []
 --- !u!1 &9095365164154943024

@@ -13,6 +13,13 @@ public abstract class WaterSpray : MonoBehaviour
     public float RadiusMultiplier { get; private set; } = 1f;
     public float StrengthMultiplier { get; private set; } = 1f;
     public float Aspect { get; private set; } = 1f;
+    public float ParticleRateMultiplier { get; private set; } = 1f;
+    // 천이 아닌 표면에 곱하는 세기 배율
+    public float NonFabricStrengthMultiplier { get; private set; } = 1f;
+    // 끼운 파츠 중 하나라도 해당 표면 청소가 되면 true
+    public bool CanCleanFabric { get; private set; }
+    public bool CanCleanGrime { get; private set; }
+    public bool CanCleanPremium { get; private set; }
 
     // 끼운 파츠 중 가장 앞쪽 끝(노즐 > 랜스). 끼운 파츠가 없으면 이 오브젝트가 총구다
     protected Transform Muzzle => _tipMuzzle != null ? _tipMuzzle : transform;
@@ -47,6 +54,11 @@ public abstract class WaterSpray : MonoBehaviour
         RadiusMultiplier = 1f;
         StrengthMultiplier = 1f;
         Aspect = 1f;
+        ParticleRateMultiplier = 1f;
+        NonFabricStrengthMultiplier = 1f;
+        CanCleanFabric = false;
+        CanCleanGrime = false;
+        CanCleanPremium = false;
 
         _tipMuzzle = null;
         int tipPriority = -1;
@@ -59,11 +71,21 @@ public abstract class WaterSpray : MonoBehaviour
             RadiusMultiplier *= modifier.Radius;
             StrengthMultiplier *= modifier.Strength;
             Aspect *= modifier.Aspect;
+            ParticleRateMultiplier *= modifier.ParticleRate;
+            NonFabricStrengthMultiplier *= modifier.NonFabricStrength;
+            CanCleanFabric |= modifier.CanCleanFabric;
+            CanCleanGrime |= modifier.CanCleanGrime;
+            CanCleanPremium |= modifier.CanCleanPremium;
 
             if(part.Tip == null || part.TipPriority <= tipPriority) continue;
 
             _tipMuzzle = part.Tip;
             tipPriority = part.TipPriority;
         }
+
+        OnPartsChanged();
     }
+
+    // 파츠를 끼우거나 뺀 뒤 배율이 다시 계산되면 불린다. 분사 모양을 배율에 맞추는 분사 방식이 재정의한다
+    protected virtual void OnPartsChanged() { }
 }

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.XR.Interaction.Toolkit.Inputs;
@@ -6,7 +7,8 @@ using static PaintShaderProperty;
 
 // 오른손 B 버튼을 누르면 총으로 조준하고 있는 대상의 덜 닦인 오염 자국을 일정 시간 빛나게 한다.
 // 빛나는 동안(켜짐 → 유지 → 꺼짐)에는 다른 대상을 조준해 눌러도 반응하지 않는다 (한 번에 하나, 재사용 대기 시간 없음).
-// 조준한 대상이 없으면(총을 들지 않았거나 허공) 아무 일도 일어나지 않는다
+// 조준한 대상이 없으면(총을 들지 않았거나 허공) 아무 일도 일어나지 않는다.
+// 길게 누르면 조준과 상관없이 아직 덜 닦인 모든 대상이 함께 빛난다
 public class DirtGlow : MonoBehaviour
 {
     [SerializeField] private InputActionProperty _glowAction = new InputActionProperty(new InputAction("Dirt Glow", InputActionType.Button, "<XRController>{RightHand}/secondaryButton"));
@@ -14,29 +16,70 @@ public class DirtGlow : MonoBehaviour
     [SerializeField, ColorUsage(false, true)] private Color _glowColor = new Color(1f, 0.2f, 0f);
     [SerializeField] private float _holdTime = 3f;
     [SerializeField] private float _fadeTime = 0.3f;
+    [Tooltip("이 시간(초) 이상 누르고 있으면 전체 발광")]
+    [SerializeField] private float _longPressTime = 0.6f;
+
+    private readonly List<Paintable> _glowTargets = new();
 
     private Coroutine _glowRoutine;
-    private Paintable _glowTarget;
+    private Coroutine _longPressRoutine;
 
     private void OnEnable() => BindGlowActionEvent();
 
     private void OnDisable()
     {
         UnbindGlowActionEvent();
+        StopLongPress();
         StopGlow();
     }
 
     private void Start() => Init();
 
-    private void OnGlowActionPerformed(InputAction.CallbackContext context)
+    private void OnGlowActionStarted(InputAction.CallbackContext context)
     {
         if(_glowRoutine != null) return;
+
+        StopLongPress();
+        _longPressRoutine = StartCoroutine(LongPressRoutine());
+    }
+
+    // 길게 누르기 전에 떼면 조준한 대상 하나만 빛난다
+    private void OnGlowActionCanceled(InputAction.CallbackContext context)
+    {
+        if(_longPressRoutine == null) return;
+
+        StopLongPress();
 
         Paintable target = _gunDisplay.CurrentTarget;
         if(target == null) return;
 
-        _glowTarget = target;
+        _glowTargets.Add(target);
         _glowRoutine = StartCoroutine(GlowRoutine());
+    }
+
+    private IEnumerator LongPressRoutine()
+    {
+        yield return new WaitForSeconds(_longPressTime);
+
+        _longPressRoutine = null;
+        GlowAll();
+    }
+
+    private void GlowAll()
+    {
+        foreach (Paintable paintable in FindObjectsByType<Paintable>(FindObjectsSortMode.None))
+        {
+            if(!paintable.IsCleanClear) _glowTargets.Add(paintable);
+        }
+
+        if(_glowTargets.Count > 0) _glowRoutine = StartCoroutine(GlowRoutine());
+    }
+
+    private void StopLongPress()
+    {
+        if(_longPressRoutine != null) StopCoroutine(_longPressRoutine);
+
+        _longPressRoutine = null;
     }
 
     private IEnumerator GlowRoutine()
@@ -64,13 +107,16 @@ public class DirtGlow : MonoBehaviour
 
         SetIntensity(0f);
         _glowRoutine = null;
-        _glowTarget = null;
+        _glowTargets.Clear();
     }
 
     // 빛나는 중에 대상이 사라질 수 있다 (먹는 물건 등)
     private void SetIntensity(float intensity)
     {
-        if(_glowTarget != null) _glowTarget.SetGlowIntensity(intensity);
+        foreach (Paintable target in _glowTargets)
+        {
+            if(target != null) target.SetGlowIntensity(intensity);
+        }
     }
 
     private void Init() => Shader.SetGlobalColor(DIRT_GLOW_COLOR_ID, _glowColor);
@@ -78,13 +124,15 @@ public class DirtGlow : MonoBehaviour
     private void BindGlowActionEvent()
     {
         UnbindGlowActionEvent();
-        _glowAction.action.performed += OnGlowActionPerformed;
+        _glowAction.action.started += OnGlowActionStarted;
+        _glowAction.action.canceled += OnGlowActionCanceled;
         _glowAction.EnableDirectAction();
     }
 
     private void UnbindGlowActionEvent()
     {
-        _glowAction.action.performed -= OnGlowActionPerformed;
+        _glowAction.action.started -= OnGlowActionStarted;
+        _glowAction.action.canceled -= OnGlowActionCanceled;
         _glowAction.DisableDirectAction();
     }
 }

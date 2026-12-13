@@ -127,14 +127,14 @@ public class WaterStream : WaterSpray
         }
 
         Paintable target = _hit.collider.GetComponentInParent<Paintable>();
-        if(target == null)
+        if(target == null || target.GetCleanBlock(this) != CleanBlock.None)
         {
             _hasLastPoint = false;
             return;
         }
 
         float radius = _radius * RadiusMultiplier;
-        float frameStrength = Mathf.Clamp01(_strength * StrengthMultiplier * Time.deltaTime);
+        float frameStrength = Mathf.Clamp01(_strength * StrengthMultiplier * target.GetStrengthScale(this) * Time.deltaTime);
         // 확산 노즐처럼 좌우로 긴 영역은 총의 좌우 방향을 맞은 면 위로 눕혀 기준으로 삼는다. 면과 평행하지 않으면 (0,0,0) 이 되어 원형으로 칠해진다
         Vector3 axis = Vector3.ProjectOnPlane(Muzzle.right, _hit.normal).normalized;
 
