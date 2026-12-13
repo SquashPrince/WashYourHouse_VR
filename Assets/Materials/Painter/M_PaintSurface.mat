@@ -26,11 +26,12 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords: []
-  m_LightmapFlags: 2
-  m_EnableInstancingVariants: 1
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -38,7 +39,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 2da5e1db60b337341a1c866b7a546ac5, type: 3}
+        m_Texture: {fileID: 10307, guid: 0000000000000000f000000000000000, type: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -58,7 +59,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
-        m_Texture: {fileID: 2800000, guid: bb23b3a6d33b92c429f7702fc2228b29, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
@@ -84,30 +85,47 @@ Material:
     m_Ints: []
     m_Floats:
     - USEUV2: 0
+    - _AlphaClip: 0
+    - _AlphaToMask: 0
+    - _Blend: 0
+    - _BlendModePreserveSpecular: 1
     - _BlendStrength: 0.5
     - _BumpScale: 1
+    - _CastShadows: 1
+    - _Cull: 2
     - _Dirt2Tiling: 5
-    - _DirtMinOpacity: 0
+    - _DirtGlowIntensity: 0
+    - _DirtMinOpacity: 0.5
     - _DirtMixPower: 0.5
     - _DirtSmoothness: 0.1
     - _DirtSoftness: 0.08
-    - _DirtTiling: 2
-    - _DirtTiling2: 1.5
-    - _FlashAmount: 0
+    - _DirtTiling: 3
+    - _DirtTiling2: 5
+    - _DstBlend: 0
+    - _DstBlendAlpha: 0
+    - _FlashAmount: 1
     - _METALLICSPECGLOSSMAP: 0
-    - _Metallic: 1
+    - _Metallic: 0
     - _NoiseBlend: 0.3
     - _OcclusionStrength: 1
     - _PAINT_UV2: 0
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _Smoothness: 0.9
+    - _ReceiveShadows: 1
+    - _Smoothness: 0.5
+    - _SrcBlend: 1
+    - _SrcBlendAlpha: 1
+    - _Surface: 0
     - _USEFLASH: 0
+    - _WorkflowMode: 1
+    - _ZTest: 4
+    - _ZWrite: 1
+    - _ZWriteControl: 0
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.65, g: 0.88333327, b: 1, a: 1}
     - _DIrtColor2: {r: 0.19607843, g: 0.14705883, b: 0.14705883, a: 1}
-    - _DirtColor: {r: 0.4, g: 0.35833335, b: 0.3, a: 1}
-    - _DirtColor2: {r: 0.29803923, g: 0.23235296, b: 0.22352943, a: 1}
+    - _DirtColor: {r: 0.37254897, g: 0.29411766, b: 0.19607836, a: 1}
+    - _DirtColor2: {r: 0.5882353, g: 0.5882353, b: 0.5882353, a: 1}
     - _DirtMaskOffset: {r: 0, g: 0, b: 0, a: 0}
     - _DirtOffset: {r: 0, g: 0, b: 0, a: 0}
     - _DirtOffset2: {r: 0, g: 0, b: 0, a: 0}
