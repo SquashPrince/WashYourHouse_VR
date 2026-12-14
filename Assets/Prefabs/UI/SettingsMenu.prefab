@@ -139,7 +139,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 50}
+  m_SizeDelta: {x: 160, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &4399542459089473234
 CanvasRenderer:
@@ -169,10 +169,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Haptic
+  m_text: "\uCEE8\uD2B8\uB864\uB7EC \uC9C4\uB3D9"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 02fa3cedfa7dd4b92a772937d398b3d4, type: 2}
-  m_sharedMaterial: {fileID: -280332610480180503, guid: 02fa3cedfa7dd4b92a772937d398b3d4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
+  m_sharedMaterial: {fileID: -4202917956768741777, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -276,7 +276,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 50}
+  m_SizeDelta: {x: 160, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &1438335906931013128
 CanvasRenderer:
@@ -306,10 +306,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Vignette
+  m_text: "\uC5B4\uC9C0\uB7FC\uC99D \uBC29\uC9C0"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 02fa3cedfa7dd4b92a772937d398b3d4, type: 2}
-  m_sharedMaterial: {fileID: -280332610480180503, guid: 02fa3cedfa7dd4b92a772937d398b3d4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
+  m_sharedMaterial: {fileID: -4202917956768741777, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -413,7 +413,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 50}
+  m_SizeDelta: {x: 160, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &4925780029189048807
 CanvasRenderer:
@@ -443,10 +443,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Volume
+  m_text: "\uC74C\uB7C9"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 02fa3cedfa7dd4b92a772937d398b3d4, type: 2}
-  m_sharedMaterial: {fileID: -280332610480180503, guid: 02fa3cedfa7dd4b92a772937d398b3d4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
+  m_sharedMaterial: {fileID: -4202917956768741777, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -650,26 +650,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c73e6f0f8eafec14084cdaedd3460f42, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SettingsMenu
-  _toggleAction:
-    m_UseReference: 0
-    m_Action:
-      m_Name: Toggle Settings
-      m_Type: 1
-      m_ExpectedControlType: 
-      m_Id: 66bffd9b-0243-476a-916e-77607c949d20
-      m_Processors: 
-      m_Interactions: 
-      m_SingletonActionBindings:
-      - m_Name: 
-        m_Id: 4c0a5ea7-d420-4c42-9e1b-bb2b5a929a86
-        m_Path: <XRController>{LeftHand}/menuButton
-        m_Interactions: 
-        m_Processors: 
-        m_Groups: 
-        m_Action: Toggle Settings
-        m_Flags: 0
-      m_Flags: 0
-    m_Reference: {fileID: 0}
+  _toggleAction: {fileID: 695503723947661931, guid: 13fd83ae510aaca4ea1164f633863134, type: 3}
   _panel: {fileID: 180703914876114478}
   _head: {fileID: 0}
   _hapticToggle: {fileID: 2776317307691795532}
@@ -713,7 +694,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 50}
+  m_SizeDelta: {x: 160, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &565529356847171573
 CanvasRenderer:
@@ -743,10 +724,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Turn
+  m_text: "\uACE0\uC815 \uAC01\uB3C4 \uD68C\uC804"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 02fa3cedfa7dd4b92a772937d398b3d4, type: 2}
-  m_sharedMaterial: {fileID: -280332610480180503, guid: 02fa3cedfa7dd4b92a772937d398b3d4, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
+  m_sharedMaterial: {fileID: -4202917956768741777, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -877,7 +858,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
   m_Padding:
-    m_Left: 125
+    m_Left: 180
     m_Right: 0
     m_Top: 5
     m_Bottom: 5
@@ -1184,7 +1165,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6349932195401153779, guid: ac29fe4f2aa3c42c5b38c23e450156b8, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 250
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 6349932195401153779, guid: ac29fe4f2aa3c42c5b38c23e450156b8, type: 3}
       propertyPath: m_SizeDelta.y
@@ -1391,13 +1372,21 @@ PrefabInstance:
       value: Option
       objectReference: {fileID: 0}
     - target: {fileID: 835784073368515406, guid: 18442c01fe60d4d76ab1cffa88ed6364, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
+    - target: {fileID: 835784073368515406, guid: 18442c01fe60d4d76ab1cffa88ed6364, type: 3}
       propertyPath: m_fontStyle
-      value: 17
+      value: 33
       objectReference: {fileID: 0}
     - target: {fileID: 835784073368515406, guid: 18442c01fe60d4d76ab1cffa88ed6364, type: 3}
       propertyPath: m_textAlignment
       value: 65535
       objectReference: {fileID: 0}
+    - target: {fileID: 835784073368515406, guid: 18442c01fe60d4d76ab1cffa88ed6364, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4202917956768741777, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
     - target: {fileID: 835784073368515406, guid: 18442c01fe60d4d76ab1cffa88ed6364, type: 3}
       propertyPath: m_TextStyleHashCode
       value: -1183493901

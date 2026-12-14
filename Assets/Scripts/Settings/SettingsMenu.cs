@@ -1,11 +1,10 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using UnityEngine.XR.Interaction.Toolkit.Inputs;
 
 public class SettingsMenu : MonoBehaviour
 {
-    [SerializeField] private InputActionProperty _toggleAction = new InputActionProperty(new InputAction("Toggle Settings", InputActionType.Button, "<XRController>{LeftHand}/menuButton"));
+    [SerializeField] private InputActionReference _toggleAction;
     [SerializeField] private GameObject _panel;
     [SerializeField] private Transform _head;
 
@@ -89,13 +88,11 @@ public class SettingsMenu : MonoBehaviour
     {
         UnbindToggleActionEvent();
         _toggleAction.action.performed += OnToggleActionPerformed;
-        _toggleAction.EnableDirectAction();
     }
 
     private void UnbindToggleActionEvent()
     {
         _toggleAction.action.performed -= OnToggleActionPerformed;
-        _toggleAction.DisableDirectAction();
     }
 
     private void BindUIEvent()
