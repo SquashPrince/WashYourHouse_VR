@@ -16,7 +16,7 @@ MonoBehaviour:
   _radius: 0.6
   _strength: 0.75
   _aspect: 3
-  _particleRate: 1
+  _particleRate: 1.15
   _nonFabricStrength: 1
   _canCleanFabric: 0
   _canCleanGrime: 0

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6689400696048910973}
   - component: {fileID: 3657093124752126818}
   - component: {fileID: 6001397361818330084}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hole_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -779,7 +779,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7
+  m_VersionIndex: 13
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -801,7 +801,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5561757221514528374}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Tip
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -836,7 +836,7 @@ GameObject:
   - component: {fileID: 3034330563408080792}
   - component: {fileID: 9022086271036392308}
   - component: {fileID: 6631509409035046619}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Head
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2267,7 +2267,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7
+  m_VersionIndex: 13
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -2310,7 +2310,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5768273234023779440}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Pivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2344,7 +2344,7 @@ GameObject:
   - component: {fileID: 3134702336424316916}
   - component: {fileID: 520879701228062362}
   - component: {fileID: 3773734045719626062}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hole_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3111,7 +3111,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7
+  m_VersionIndex: 13
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -3136,7 +3136,7 @@ GameObject:
   - component: {fileID: 6329777862077239672}
   - component: {fileID: 1671034917277637365}
   - component: {fileID: 3692905927635924078}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hole_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3903,7 +3903,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7
+  m_VersionIndex: 13
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -3928,7 +3928,7 @@ GameObject:
   - component: {fileID: 7694173413156419966}
   - component: {fileID: 2739150905610977619}
   - component: {fileID: 4087603054136799666}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hole_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4695,7 +4695,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7
+  m_VersionIndex: 13
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -4720,7 +4720,7 @@ GameObject:
   - component: {fileID: 3870815136693179279}
   - component: {fileID: 8510653490909008273}
   - component: {fileID: 4468261278179401361}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hole_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5487,7 +5487,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7
+  m_VersionIndex: 13
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -5512,7 +5512,7 @@ GameObject:
   - component: {fileID: 2171095644491521546}
   - component: {fileID: 9154256144726434933}
   - component: {fileID: 5571399164906107243}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hole_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6279,7 +6279,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7
+  m_VersionIndex: 13
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -6304,7 +6304,7 @@ GameObject:
   - component: {fileID: 8884290255525509194}
   - component: {fileID: 6097689577422035781}
   - component: {fileID: 4398435960889671792}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hole_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7071,7 +7071,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7
+  m_VersionIndex: 13
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -7096,7 +7096,8 @@ GameObject:
   - component: {fileID: 3101301679010740972}
   - component: {fileID: 6588094796980321376}
   - component: {fileID: 8297501439658899338}
-  m_Layer: 0
+  - component: {fileID: 7261596787220009576}
+  m_Layer: 6
   m_Name: WashPart_NozzleMist
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7188,7 +7189,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -7298,11 +7299,32 @@ MonoBehaviour:
   m_StartingSingleGrabTransformers: []
   m_StartingMultipleGrabTransformers: []
   m_AddDefaultGrabTransformers: 1
-  m_FarAttachMode: 0
+  m_FarAttachMode: 1
   m_LimitLinearVelocity: 0
   m_LimitAngularVelocity: 0
   m_MaxLinearVelocityDelta: 10
   m_MaxAngularVelocityDelta: 20
+--- !u!65 &7261596787220009576
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5131023108999080047}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.068, y: 0.068, z: 0.036}
+  m_Center: {x: 0, y: 0, z: 0.0185}
 --- !u!1 &6744615990263130157
 GameObject:
   m_ObjectHideFlags: 0
@@ -7316,7 +7338,7 @@ GameObject:
   - component: {fileID: 7411409237070845021}
   - component: {fileID: 1950164376107098412}
   - component: {fileID: 6449129143907452231}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Neck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8747,7 +8769,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7
+  m_VersionIndex: 13
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -8793,7 +8815,7 @@ GameObject:
   - component: {fileID: 683525670164359309}
   - component: {fileID: 5192719344191837920}
   - component: {fileID: 5997260424868611070}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Hole_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9560,7 +9582,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 7
+  m_VersionIndex: 13
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
