@@ -22,6 +22,13 @@ public class WaistHolster : MonoBehaviour
 
     private void LateUpdate() => Follow();
 
+    // 실행 중에 생성(택배로 배달)될 때 씬의 기준 참조를 넘겨받는다
+    public void Init(Transform origin, Transform head)
+    {
+        _origin = origin;
+        _head = head;
+    }
+
     private void Follow()
     {
         Vector3 flatForward = Vector3.ProjectOnPlane(_head.forward, Vector3.up);

@@ -18,6 +18,9 @@ public class Paintable : MonoBehaviour
     [Header("Surface")]
     [SerializeField] private SurfaceType _surfaceType = SurfaceType.Normal;
 
+    [Header("Reward")]
+    [SerializeField] private SizeCategory _sizeCategory = SizeCategory.Small;
+
     private readonly List<Material> _surfaceMaterials = new();
 
     private Renderer _renderer;
@@ -37,6 +40,7 @@ public class Paintable : MonoBehaviour
     public string DisplayName => _displayName;
     public bool IsCleanClear => _currentClean >= _cleanPercent;
     public SurfaceType SurfaceType => _surfaceType;
+    public SizeCategory SizeCategory => _sizeCategory;
     public event Action<Paintable> OnCleaned;
     public event Action<Paintable> OnProgressChanged;
 
