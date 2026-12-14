@@ -53,8 +53,8 @@ public class ShopItemButton : MonoBehaviour
         }
         else
         {
-            // 얼마가 필요한지 보이도록 가격은 남기고 부족하다는 표시만 붙인다
-            _priceLabel.text = $"{_item.Price} G  잔액 부족";
+            // 얼마가 필요한지 보이도록 위에 구매 불가, 아래에 가격을 두 줄로 보여 준다
+            _priceLabel.text = $"구매 불가\n{_item.Price} G";
             _priceLabel.color = _shortColor;
         }
     }

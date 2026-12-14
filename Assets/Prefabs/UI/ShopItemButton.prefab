@@ -143,6 +143,10 @@ MonoBehaviour:
   _priceLabel: {fileID: 7301928465019283774}
   _descriptionLabel: {fileID: 7301928465019283794}
   _iconImage: {fileID: 7301928465019283784}
+  _affordableColor: {r: 1, g: 0.82, b: 0.35, a: 1}
+  _shortColor: {r: 1, g: 0.42, b: 0.38, a: 1}
+  _purchasedColor: {r: 0.45, g: 0.9, b: 0.55, a: 1}
+  _purchasedIconAlpha: 0.4
 --- !u!1 &7301928465019283751
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,8 +393,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 64.5, y: -70}
-  m_SizeDelta: {x: -161, y: 30}
+  m_AnchoredPosition: {x: 64.5, y: -71.5}
+  m_SizeDelta: {x: -161, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7301928465019283773
 CanvasRenderer:
@@ -451,7 +455,7 @@ MonoBehaviour:
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 16
+  m_fontSizeMin: 14
   m_fontSizeMax: 20
   m_fontStyle: 0
   m_HorizontalAlignment: 1
