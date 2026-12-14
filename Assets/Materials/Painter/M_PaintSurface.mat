@@ -24,16 +24,20 @@ Material:
   m_Shader: {fileID: -6465566751694194690, guid: 5b49bfb3a85aefe42aee1a5d7e929449, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _ALPHAPREMULTIPLY_ON
+  - _METALLICSPECGLOSSMAP
+  - _SURFACE_TYPE_TRANSPARENT
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3000
   stringTagMap:
-    RenderType: Opaque
+    RenderType: Transparent
   disabledShaderPasses:
   - MOTIONVECTORS
+  - DepthOnly
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
@@ -92,7 +96,7 @@ Material:
     - _BlendStrength: 0.5
     - _BumpScale: 1
     - _CastShadows: 1
-    - _Cull: 2
+    - _Cull: 0
     - _Dirt2Tiling: 5
     - _DirtGlowIntensity: 0
     - _DirtMinOpacity: 0.5
@@ -101,10 +105,10 @@ Material:
     - _DirtSoftness: 0.08
     - _DirtTiling: 3
     - _DirtTiling2: 5
-    - _DstBlend: 0
-    - _DstBlendAlpha: 0
+    - _DstBlend: 10
+    - _DstBlendAlpha: 10
     - _FlashAmount: 1
-    - _METALLICSPECGLOSSMAP: 0
+    - _METALLICSPECGLOSSMAP: 1
     - _Metallic: 0
     - _NoiseBlend: 0.3
     - _OcclusionStrength: 1
@@ -115,11 +119,11 @@ Material:
     - _Smoothness: 0.5
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
-    - _Surface: 0
+    - _Surface: 1
     - _USEFLASH: 0
     - _WorkflowMode: 1
     - _ZTest: 4
-    - _ZWrite: 1
+    - _ZWrite: 0
     - _ZWriteControl: 0
     m_Colors:
     - _BaseColor: {r: 0.65, g: 0.88333327, b: 1, a: 1}

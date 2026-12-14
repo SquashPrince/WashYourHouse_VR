@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf7e09445d770ba48b788681d738ca4f, type: 3}
+  m_Name: ShopItem_NozzleAngled
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItem
+  _displayName: "\uD68C\uC804 \uB178\uC990"
+  _price: 350
+  _description: "\uC138\uCC99\uCD1D\uC774\uB098 \uB79C\uC2A4\uC758 \uC55E\uBD80\uBD84\uC5D0
+    \uB07C\uC6B0\uB294 \uB178\uC990.\n\uBB3C \uBC30\uCD9C\uAD6C \uBD80\uBD84\uC744
+    \uC7A1\uC544 \uB3CC\uB9AC\uBA74 \uBB3C\uC904\uAE30 \uBC29\uD5A5\uC744 \uBC14\uAFC0
+    \uC218 \uC788\uB2E4.\n\uBC14\uB2E5\uBA74\uC774\uB098 \uB2FF\uAE30 \uC5B4\uB824\uC6B4
+    \uACF3\uC744 \uB2E6\uC744 \uB54C \uC88B\uB2E4."
+  _prefab: {fileID: 5309974982702766476, guid: 69403ade88c2a604ea548866df061a68, type: 3}
+  _icon: {fileID: 21300000, guid: 92c5fc46409860d4581daae667ac7155, type: 3}

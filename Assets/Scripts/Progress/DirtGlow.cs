@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.XR.Interaction.Toolkit.Inputs;
 using static PaintShaderProperty;
 
 // 오른손 B 버튼을 누르면 총으로 조준하고 있는 대상의 덜 닦인 오염 자국을 일정 시간 빛나게 한다.
@@ -11,7 +10,7 @@ using static PaintShaderProperty;
 // 길게 누르면 조준과 상관없이 아직 덜 닦인 모든 대상이 함께 빛난다
 public class DirtGlow : MonoBehaviour
 {
-    [SerializeField] private InputActionProperty _glowAction = new InputActionProperty(new InputAction("Dirt Glow", InputActionType.Button, "<XRController>{RightHand}/secondaryButton"));
+    [SerializeField] private InputActionReference _glowAction;
     [SerializeField] private GunProgressDisplay _gunDisplay;
     [SerializeField, ColorUsage(false, true)] private Color _glowColor = new Color(1f, 0.2f, 0f);
     [SerializeField] private float _holdTime = 3f;
@@ -126,13 +125,11 @@ public class DirtGlow : MonoBehaviour
         UnbindGlowActionEvent();
         _glowAction.action.started += OnGlowActionStarted;
         _glowAction.action.canceled += OnGlowActionCanceled;
-        _glowAction.EnableDirectAction();
     }
 
     private void UnbindGlowActionEvent()
     {
         _glowAction.action.started -= OnGlowActionStarted;
         _glowAction.action.canceled -= OnGlowActionCanceled;
-        _glowAction.DisableDirectAction();
     }
 }
