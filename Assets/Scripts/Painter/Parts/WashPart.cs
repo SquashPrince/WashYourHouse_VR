@@ -13,15 +13,23 @@ public class WashPart : MonoBehaviour
     [Tooltip("이 파츠 위에 다른 파츠를 끼우는 소켓 (예: 랜스 끝의 노즐 자리)")]
     [SerializeField] private WashPartSocket[] _childSockets;
 
+    // 세제 통이면 남은 양. 세제가 아니면 null
+    private DetergentTank _tank;
+
     public WashPartType Type => _type;
     public SprayModifier Modifier => _modifier;
     public Transform Tip => _tip;
+    public DetergentTank Tank => _tank;
+    // 분사 배율에 반영할지. 다 쓴 세제 통은 끼워져 있어도 효과가 없다
+    public bool IsEffective => _tank == null || !_tank.IsEmpty;
     // 총의 분사에 연결된 상태인지 (총 · 총에 끼운 랜스에 장착). 보관대에 꽂혀 있을 때는 false
     public bool IsAttached => _attachedSpray != null;
 
     private WaterSpray _attachedSpray;
     // 노즐과 랜스가 함께 끼워지면 노즐 끝에서 물이 나가도록 노즐을 우선한다
     public int TipPriority => _type == WashPartType.Nozzle ? NOZZLE_TIP_PRIORITY : LANCE_TIP_PRIORITY;
+
+    private void Awake() => CacheComponent();
 
     public void Attach(WaterSpray spray)
     {
@@ -44,5 +52,10 @@ public class WashPart : MonoBehaviour
 
         spray.RemovePart(this);
         _attachedSpray = null;
+    }
+
+    private void CacheComponent()
+    {
+        _tank = GetComponent<DetergentTank>();
     }
 }

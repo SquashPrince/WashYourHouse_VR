@@ -48,6 +48,21 @@ public abstract class WaterSpray : MonoBehaviour
         RefreshParts();
     }
 
+    // 분사하는 동안 총이 매 프레임 부른다. 끼운 세제를 줄이고, 다 쓴 세제가 생기면 배율을 다시 계산한다
+    public void Consume(float deltaTime)
+    {
+        bool hasEmptied = false;
+
+        foreach (WashPart part in _parts)
+        {
+            if(part.Tank == null) continue;
+
+            hasEmptied |= part.Tank.Consume(deltaTime);
+        }
+
+        if(hasEmptied) RefreshParts();
+    }
+
     private void RefreshParts()
     {
         SpeedMultiplier = 1f;
@@ -65,6 +80,8 @@ public abstract class WaterSpray : MonoBehaviour
 
         foreach (WashPart part in _parts)
         {
+            if(!part.IsEffective) continue;
+
             SprayModifier modifier = part.Modifier;
 
             SpeedMultiplier *= modifier.Speed;

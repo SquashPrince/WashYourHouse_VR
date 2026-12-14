@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: ShopItem_Detergent
   m_EditorClassIdentifier: Assembly-CSharp::ShopItem
   _displayName: "\uC77C\uBC18 \uC138\uC81C"
-  _price: 450
+  _price: 150
   _description: "\uC138\uCC99\uCD1D \uC544\uB798\uC5D0 \uC7A5\uCC29\uD560 \uC218
     \uC788\uB2E4.\n\uC138\uCC99\uB825\uC774 \uAC15\uD574\uC9C4\uB2E4."
   _prefab: {fileID: 6910578305358631482, guid: f1e971cb2dd3f9f43916fddc182e48ed, type: 3}
   _icon: {fileID: 21300000, guid: c0f8576795a8c604c984566d76547bbd, type: 3}
+  _isConsumable: 1
