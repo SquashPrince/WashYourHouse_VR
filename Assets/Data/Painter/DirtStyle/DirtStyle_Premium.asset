@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b7777130ceb8cf44af628e7a06ea204, type: 3}
+  m_Name: DirtStyle_Premium
+  m_EditorClassIdentifier: Assembly-CSharp::DirtStyle
+  _dirtColors:
+  - {r: 0.10980392, g: 0.10980392, b: 0.10980392, a: 1}
+  - {r: 0.16862746, g: 0.16862746, b: 0.16862746, a: 1}
+  - {r: 0.24705882, g: 0.41960785, b: 0.36078432, a: 1}
+  - {r: 0.18431373, g: 0.2901961, b: 0.2509804, a: 1}
+  _dirtNoises:
+  - {fileID: 2800000, guid: 8bc998a7c26d23d45817d982e4bff87a, type: 3}
+  _minNoiseBlend: 0.01
+  _maxNoiseBlend: 1

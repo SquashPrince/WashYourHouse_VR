@@ -3,13 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
-using Random = UnityEngine.Random;
 using static PaintShaderProperty;
 
 public class Paintable : MonoBehaviour
 {
     [SerializeField] private PaintableSettings _settings;
-    // 총 위 UI 에 보여 줄 이름. 비우면 오브젝트 이름에서 번호를 뗀 이름을 쓴다
+    [SerializeField] private DirtStyle _dirtStyle;
     [SerializeField] private string _displayName;
     [SerializeField, Range(0.01f, 1f)] private float _cleanPercent;
     [SerializeField, Range(0.01f, 1f)] private float _reachableRatio = 1f;
@@ -287,11 +286,9 @@ public class Paintable : MonoBehaviour
         foreach (Material subMat in _surfaceMaterials)
         {
             subMat.SetTexture(DIRT_MASK_ID, _mask);
-
-            subMat.SetFloat(NOISE_BLEND_ID, Random.Range(0.01f, 1f));
-            subMat.SetVector(DIRT_OFFSET_ID, new Vector4(Random.value, Random.value, 0, 0));
-            subMat.SetVector(DIRT_OFFSET2_ID, new Vector4(Random.value, Random.value, 0, 0));
         }
+
+        _dirtStyle.Apply(_surfaceMaterials);
 
         BindCleanedEvent();
 
