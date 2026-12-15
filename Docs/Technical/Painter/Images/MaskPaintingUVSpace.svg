@@ -12,7 +12,7 @@
 <g clip-path="url(#ct)"><ellipse cx="180" cy="250" rx="60" ry="25.2" fill="url(#g1)"/></g>
 <circle cx="180" cy="250" r="60" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
 <line x1="180.0" y1="250.0" x2="240.0" y2="250.0" stroke="#d97706" stroke-width="1.5"/><path d="M231.9 253.9 L240.0 250.0 L231.9 246.1" fill="none" stroke="#d97706" stroke-width="1.5"/>
-<text x="210.0" y="244" text-anchor="middle" font-size="12" fill="#d97706" stroke="#ffffff" stroke-width="4" paint-order="stroke">radius</text>
+<text x="210.0" y="244" text-anchor="middle" font-size="12" fill="#d97706" stroke="#ffffff" stroke-width="4" paint-order="stroke">r</text>
 <line x1="60.0" y1="130.0" x2="176.0" y2="246.0" stroke="#2563eb" stroke-width="3"/><path d="M167.5 243.0 L176.0 246.0 L173.0 237.5" fill="none" stroke="#2563eb" stroke-width="3"/>
 <text x="62" y="122" text-anchor="start" font-size="13" fill="#2563eb">물줄기</text>
 <circle cx="180" cy="250" r="5" fill="#ef4444"/>
@@ -78,7 +78,7 @@
 <rect x="60" y="498" width="26" height="16" fill="#7a5a3a"/><text x="94" y="511" text-anchor="start" font-size="13" fill="#374151">오염</text>
 <rect x="170" y="498" width="26" height="16" fill="#d6e8f4" stroke="#9ca3af"/><text x="204" y="511" text-anchor="start" font-size="13" fill="#374151">지워진 곳</text>
 <circle cx="310" cy="506" r="5" fill="#ef4444"/><text x="322" y="511" text-anchor="start" font-size="13" fill="#374151">맞은 지점</text>
-<line x1="420" y1="506" x2="450" y2="506" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/><text x="458" y="511" text-anchor="start" font-size="13" fill="#374151">브러시 범위 (radius)</text>
+<line x1="420" y1="506" x2="450" y2="506" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/><text x="458" y="511" text-anchor="start" font-size="13" fill="#374151">브러시 범위 (반경 r)</text>
 <rect x="640" y="498" width="26" height="16" fill="#1f2937"/><text x="674" y="511" text-anchor="start" font-size="13" fill="#374151">UV가 없는 빈 영역</text>
 <text x="900" y="511" text-anchor="start" font-size="13" fill="#6b7280">펼친 텍셀마다 자기 실제 위치를 기억한다</text>
 </svg>

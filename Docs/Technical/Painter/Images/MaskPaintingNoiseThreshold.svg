@@ -2182,7 +2182,7 @@
 <text x="1152" y="364" font-size="12" fill="#6b7280">화면에 보이는 모습</text>
 <line x1="40" y1="450" x2="70" y2="450" stroke="#2563eb" stroke-width="2"/><text x="78" y="455" font-size="13" fill="#374151">노이즈 n (빨간 줄의 밝기)</text>
 <line x1="290" y1="450" x2="320" y2="450" stroke="#d97706" stroke-width="2"/><text x="328" y="455" font-size="13" fill="#374151">기준선 c = (1 − m)(1 + 2s) − s</text>
-<rect x="590" y="442" width="30" height="16" fill="#f59e0b" fill-opacity="0.25"/><text x="628" y="455" font-size="13" fill="#374151">부드러운 경계 c ± s  (s = DirtSoftness)</text>
+<rect x="590" y="442" width="30" height="16" fill="#f59e0b" fill-opacity="0.25"/><text x="628" y="455" font-size="13" fill="#374151">부드러운 경계 c ± s  (s = 경계 부드러움)</text>
 <text x="910" y="455" font-size="13" fill="#374151">D = smoothstep(c − s, c + s, n)</text>
 <rect x="40" y="468" width="30" height="16" fill="#7a5a3a"/><text x="78" y="481" font-size="13" fill="#374151">오염 : 노이즈가 기준선보다 밝음</text>
 <rect x="290" y="468" width="30" height="16" fill="#d6e8f4" stroke="#9ca3af"/><text x="328" y="481" font-size="13" fill="#374151">깨끗함 : 노이즈가 기준선보다 어두움 (어두운 곳부터 닦임)</text>

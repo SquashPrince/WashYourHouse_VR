@@ -5303,7 +5303,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "B \uBC84\uD2BC(\uC9E7\uAC8C) : \uC138\uCC99\uCD1D\uC73C\uB85C \uC870\uC900\uD55C
     \uB300\uC0C1\uC758 \uC624\uC5FC \uC704\uCE58 \uD45C\uC2DC\nB \uBC84\uD2BC(\uAE38\uAC8C)
-    : \uB9F5 \uC804\uCCB4 \uB0A8\uC740 \uC624\uC5FC \uC704\uCE58 \uD45C\uC2DC"
+    : \uB9F5 \uC804\uCCB4 \uB0A8\uC740 \uC624\uC5FC/\uC815\uB9AC \uC704\uCE58 \uD45C\uC2DC"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
   m_sharedMaterial: {fileID: -4202917956768741777, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}

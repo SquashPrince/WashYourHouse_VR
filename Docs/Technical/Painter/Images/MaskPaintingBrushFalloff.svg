@@ -1,33 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 500" width="1220" height="500" font-family="sans-serif">
 <rect x="0" y="0" width="1220" height="500" fill="#ffffff"/>
 <text x="610.0" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">브러시가 지우는 양</text>
-<text x="610.0" y="64" text-anchor="middle" font-size="14" fill="#4b5563">맞은 지점에서 radius · hardness 까지는 전부 지우고, radius 까지 부드럽게 줄어든다. 같은 자리를 반복해서 맞히면 남은 값이 일정 비율씩 줄어든다.</text>
+<text x="610.0" y="64" text-anchor="middle" font-size="14" fill="#4b5563">맞은 지점에서 r · h 까지는 전부 지우고, r 까지 부드럽게 줄어든다. 같은 자리를 반복해서 맞히면 남은 값이 일정 비율씩 줄어든다.</text>
 <defs><radialGradient id="g2"><stop offset="0" stop-color="#d6e8f4" stop-opacity="1"/><stop offset="0.7" stop-color="#d6e8f4" stop-opacity="1"/><stop offset="0.750" stop-color="#d6e8f4" stop-opacity="0.926"/><stop offset="0.800" stop-color="#d6e8f4" stop-opacity="0.741"/><stop offset="0.850" stop-color="#d6e8f4" stop-opacity="0.500"/><stop offset="0.900" stop-color="#d6e8f4" stop-opacity="0.259"/><stop offset="0.950" stop-color="#d6e8f4" stop-opacity="0.074"/><stop offset="1" stop-color="#d6e8f4" stop-opacity="0"/></radialGradient></defs>
 <text x="255.0" y="110" text-anchor="middle" font-size="16" fill="#1f2937" font-weight="bold">① 거리에 따른 지우는 양</text>
 <rect x="90" y="130" width="330" height="230" fill="#f9fafb" stroke="#9ca3af"/>
 <polyline points="90.0,150.9 93.3,150.9 96.6,150.9 99.9,150.9 103.2,150.9 106.5,150.9 109.8,150.9 113.1,150.9 116.4,150.9 119.7,150.9 123.0,150.9 126.3,150.9 129.6,150.9 132.9,150.9 136.2,150.9 139.5,150.9 142.8,150.9 146.1,150.9 149.4,150.9 152.7,150.9 156.0,150.9 159.3,150.9 162.6,150.9 165.9,150.9 169.2,150.9 172.5,151.1 175.8,151.7 179.1,152.6 182.4,154.0 185.7,155.6 189.0,157.6 192.3,159.9 195.6,162.5 198.9,165.4 202.2,168.5 205.5,171.9 208.8,175.6 212.1,179.5 215.4,183.6 218.7,187.9 222.0,192.4 225.3,197.0 228.6,201.8 231.9,206.8 235.2,211.9 238.5,217.1 241.8,222.4 245.1,227.7 248.4,233.2 251.7,238.7 255.0,244.3 258.3,249.9 261.6,255.5 264.9,261.1 268.2,266.6 271.5,272.2 274.8,277.7 278.1,283.2 281.4,288.5 284.7,293.8 288.0,299.0 291.3,304.1 294.6,309.1 297.9,313.9 301.2,318.5 304.5,323.0 307.8,327.3 311.1,331.4 314.4,335.3 317.7,339.0 321.0,342.4 324.3,345.5 327.6,348.4 330.9,351.0 334.2,353.3 337.5,355.3 340.8,357.0 344.1,358.3 347.4,359.2 350.7,359.8 354.0,360.0 357.3,360.0 360.6,360.0 363.9,360.0 367.2,360.0 370.5,360.0 373.8,360.0 377.1,360.0 380.4,360.0 383.7,360.0 387.0,360.0 390.3,360.0 393.6,360.0 396.9,360.0 400.2,360.0 403.5,360.0 406.8,360.0 410.1,360.0 413.4,360.0 416.7,360.0 420.0,360.0" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/>
 <polyline points="90.0,150.9 93.3,150.9 96.6,150.9 99.9,150.9 103.2,150.9 106.5,150.9 109.8,150.9 113.1,150.9 116.4,150.9 119.7,150.9 123.0,150.9 126.3,150.9 129.6,150.9 132.9,150.9 136.2,150.9 139.5,150.9 142.8,150.9 146.1,150.9 149.4,150.9 152.7,150.9 156.0,150.9 159.3,150.9 162.6,150.9 165.9,150.9 169.2,150.9 172.5,150.9 175.8,150.9 179.1,150.9 182.4,150.9 185.7,150.9 189.0,150.9 192.3,150.9 195.6,150.9 198.9,150.9 202.2,150.9 205.5,150.9 208.8,150.9 212.1,150.9 215.4,150.9 218.7,150.9 222.0,150.9 225.3,150.9 228.6,150.9 231.9,150.9 235.2,150.9 238.5,150.9 241.8,150.9 245.1,150.9 248.4,150.9 251.7,150.9 255.0,150.9 258.3,150.9 261.6,150.9 264.9,150.9 268.2,150.9 271.5,150.9 274.8,150.9 278.1,152.0 281.4,155.0 284.7,159.9 288.0,166.4 291.3,174.4 294.6,183.6 297.9,193.9 301.2,205.1 304.5,217.1 307.8,229.6 311.1,242.4 314.4,255.5 317.7,268.5 321.0,281.3 324.3,293.8 327.6,305.8 330.9,317.0 334.2,327.3 337.5,336.6 340.8,344.5 344.1,351.0 347.4,355.9 350.7,358.9 354.0,360.0 357.3,360.0 360.6,360.0 363.9,360.0 367.2,360.0 370.5,360.0 373.8,360.0 377.1,360.0 380.4,360.0 383.7,360.0 387.0,360.0 390.3,360.0 393.6,360.0 396.9,360.0 400.2,360.0 403.5,360.0 406.8,360.0 410.1,360.0 413.4,360.0 416.7,360.0 420.0,360.0" fill="none" stroke="#2563eb" stroke-width="3"/>
 <line x1="274.8" y1="130" x2="274.8" y2="360" stroke="#d97706" stroke-dasharray="4 3"/>
-<text x="274.79999999999995" y="378" text-anchor="middle" font-size="12" fill="#d97706">radius · hardness</text>
+<text x="274.79999999999995" y="378" text-anchor="middle" font-size="12" fill="#d97706">r · h</text>
 <line x1="354.0" y1="130" x2="354.0" y2="360" stroke="#d97706" stroke-dasharray="4 3"/>
-<text x="354.0" y="378" text-anchor="middle" font-size="12" fill="#d97706">radius</text>
+<text x="354.0" y="378" text-anchor="middle" font-size="12" fill="#d97706">r</text>
 <text x="124.32" y="172.90909090909093" text-anchor="middle" font-size="12" fill="#374151">전부 지움</text>
 <text x="335.52000000000004" y="203.1818181818182" text-anchor="start" font-size="12" fill="#374151">점점 약하게</text>
 <text x="388.32" y="350.0" text-anchor="middle" font-size="12" fill="#374151">안 지움</text>
 <text x="82" y="154.90909090909093" text-anchor="end" font-size="12" fill="#6b7280">1</text>
 <text x="82" y="364.0" text-anchor="end" font-size="12" fill="#6b7280">0</text>
-<text x="255.0" y="400" text-anchor="middle" font-size="12" fill="#6b7280">가로 : 맞은 지점까지의 실제 거리 dist</text>
-<text x="50" y="245.0" text-anchor="middle" font-size="12" fill="#6b7280">amount</text>
-<line x1="110" y1="418" x2="134" y2="418" stroke="#2563eb" stroke-width="3"/><text x="140" y="422" text-anchor="start" font-size="11" fill="#374151">hardness 큼</text>
-<line x1="240" y1="418" x2="264" y2="418" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/><text x="270" y="422" text-anchor="start" font-size="11" fill="#374151">hardness 작음</text>
+<text x="255.0" y="400" text-anchor="middle" font-size="12" fill="#6b7280">가로 : 맞은 지점까지의 실제 거리 d</text>
+<text x="50" y="245.0" text-anchor="middle" font-size="12" fill="#6b7280">a</text>
+<line x1="110" y1="418" x2="134" y2="418" stroke="#2563eb" stroke-width="3"/><text x="140" y="422" text-anchor="start" font-size="11" fill="#374151">h 큼</text>
+<line x1="240" y1="418" x2="264" y2="418" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 4"/><text x="270" y="422" text-anchor="start" font-size="11" fill="#374151">h 작음</text>
 <text x="640" y="110" text-anchor="middle" font-size="16" fill="#1f2937" font-weight="bold">② 위에서 본 모습</text>
 <rect x="520" y="130" width="240" height="240" fill="#7a5a3a"/>
 <circle cx="640" cy="250" r="95" fill="url(#g2)"/>
 <circle cx="640" cy="250" r="66.5" fill="none" stroke="#d97706" stroke-dasharray="4 3"/>
 <circle cx="640" cy="250" r="95" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
 <circle cx="640" cy="250" r="5" fill="#ef4444"/>
-<text x="640" y="400" text-anchor="middle" font-size="12" fill="#374151">안쪽 원 : radius · hardness</text>
-<text x="640" y="418" text-anchor="middle" font-size="12" fill="#374151">바깥 원 : radius</text>
+<text x="640" y="400" text-anchor="middle" font-size="12" fill="#374151">안쪽 원 : r · h</text>
+<text x="640" y="418" text-anchor="middle" font-size="12" fill="#374151">바깥 원 : r</text>
 <text x="1000" y="110" text-anchor="middle" font-size="16" fill="#1f2937" font-weight="bold">③ 같은 자리를 반복해서 맞히면</text>
 <rect x="870" y="140" width="30" height="200" fill="#f3f4f6" stroke="#d1d5db"/>
 <rect x="870" y="140.0" width="30" height="200.0" fill="#ffffff" stroke="#6b7280"/>
@@ -54,6 +54,6 @@
 <text x="1110" y="300.386" text-anchor="middle" font-size="11" fill="#374151">0.17</text>
 <text x="1110" y="358" text-anchor="middle" font-size="12" fill="#6b7280">5회</text>
 <text x="1000" y="384" text-anchor="middle" font-size="12" fill="#6b7280">세로 : 마스크 값 (흰색 1 = 오염, 검정 0 = 깨끗)</text>
-<text x="1000" y="404" text-anchor="middle" font-size="13" fill="#374151">mask′ = mask × (1 − alpha)</text>
-<text x="610.0" y="476" text-anchor="middle" font-size="13" fill="#374151">amount = 1 − smoothstep(radius · hardness, radius, dist)  │  alpha = amount × strength  │  strength = 초당 세기 × 프레임 시간</text>
+<text x="1000" y="404" text-anchor="middle" font-size="13" fill="#374151">m′ = m × (1 − α)</text>
+<text x="610.0" y="476" text-anchor="middle" font-size="13" fill="#374151">a = 1 − smoothstep(r · h, r, d)  │  α = a × k  │  k = 초당 세기 × 프레임 시간</text>
 </svg>
