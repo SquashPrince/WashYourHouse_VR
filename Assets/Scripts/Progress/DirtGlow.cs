@@ -7,7 +7,8 @@ using static PaintShaderProperty;
 // 오른손 B 버튼을 누르면 총으로 조준하고 있는 대상의 덜 닦인 오염 자국을 일정 시간 빛나게 한다.
 // 빛나는 동안(켜짐 → 유지 → 꺼짐)에는 다른 대상을 조준해 눌러도 반응하지 않는다 (한 번에 하나, 재사용 대기 시간 없음).
 // 조준한 대상이 없으면(총을 들지 않았거나 허공) 아무 일도 일어나지 않는다.
-// 길게 누르면 조준과 상관없이 아직 덜 닦인 모든 대상이 함께 빛난다
+// 길게 누르면 조준과 상관없이 아직 덜 닦인 모든 대상이 함께 빛나고,
+// 제자리에 없는 물건의 원래 자리에 그 물건 모양(빨간 소켓 미리보기)이 같은 시간 동안 보였다 사라진다
 public class DirtGlow : MonoBehaviour
 {
     [SerializeField] private InputActionReference _glowAction;
@@ -19,6 +20,7 @@ public class DirtGlow : MonoBehaviour
     [SerializeField] private float _longPressTime = 0.6f;
 
     private readonly List<Paintable> _glowTargets = new();
+    private readonly List<ReturnSpot> _ghostSpots = new();
 
     private Coroutine _glowRoutine;
     private Coroutine _longPressRoutine;
@@ -71,7 +73,16 @@ public class DirtGlow : MonoBehaviour
             if(!paintable.IsCleanClear) _glowTargets.Add(paintable);
         }
 
-        if(_glowTargets.Count > 0) _glowRoutine = StartCoroutine(GlowRoutine());
+        foreach (ReturnSpot spot in FindObjectsByType<ReturnSpot>(FindObjectsSortMode.None))
+        {
+            if(spot.IsFilled) continue;
+
+            spot.ShowGhost();
+            _ghostSpots.Add(spot);
+        }
+
+        // 다 닦였어도 제자리에 없는 물건이 있으면 자리 표시만이라도 보여 준다
+        if(_glowTargets.Count > 0 || _ghostSpots.Count > 0) _glowRoutine = StartCoroutine(GlowRoutine());
     }
 
     private void StopLongPress()
@@ -105,8 +116,19 @@ public class DirtGlow : MonoBehaviour
         if(_glowRoutine != null) StopCoroutine(_glowRoutine);
 
         SetIntensity(0f);
+        HideGhosts();
         _glowRoutine = null;
         _glowTargets.Clear();
+    }
+
+    private void HideGhosts()
+    {
+        foreach (ReturnSpot spot in _ghostSpots)
+        {
+            if(spot != null) spot.HideGhost();
+        }
+
+        _ghostSpots.Clear();
     }
 
     // 빛나는 중에 대상이 사라질 수 있다 (먹는 물건 등)

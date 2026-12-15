@@ -443,7 +443,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC74C\uB7C9"
+  m_text: "\uC74C\uB7C9 <size=12><color=#888888>(\uAD6C\uD604\uB41C \uC18C\uB9AC
+    \uC5C6\uC74C)</size></color>"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
   m_sharedMaterial: {fileID: -4202917956768741777, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
@@ -657,6 +658,8 @@ MonoBehaviour:
   _volumeSlider: {fileID: 50344447614675880}
   _smoothTurnToggle: {fileID: 6640897671618397206}
   _vignetteToggle: {fileID: 7204279066327476585}
+  _tutorialButton: {fileID: 0}
+  _tutorialPanel: {fileID: 0}
   _distance: 0.8
   _heightOffset: -0.1
 --- !u!1 &6815146133835744796
@@ -724,7 +727,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uACE0\uC815 \uAC01\uB3C4 \uD68C\uC804"
+  m_text: "\uC815 \uAC01\uB3C4 \uD68C\uC804"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
   m_sharedMaterial: {fileID: -4202917956768741777, guid: 613cf95b39b2b6b4a874c72b5a2e9cfb, type: 2}
