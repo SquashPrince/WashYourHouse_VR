@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b7777130ceb8cf44af628e7a06ea204, type: 3}
+  m_Name: DirtStyle_Kitchenware
+  m_EditorClassIdentifier: Assembly-CSharp::DirtStyle
+  _dirtColors:
+  - {r: 0.627451, g: 0.39215687, b: 0.18039216, a: 1}
+  - {r: 0.54901963, g: 0.3529412, b: 0.16862746, a: 1}
+  - {r: 0.70980394, g: 0.6039216, b: 0.3529412, a: 1}
+  - {r: 0.7607843, g: 0.6509804, b: 0.41960785, a: 1}
+  - {r: 0.61960787, g: 0.23137255, b: 0.16470589, a: 1}
+  - {r: 0.47843137, g: 0.47843137, b: 0.22745098, a: 1}
+  _dirtNoises:
+  - {fileID: 2800000, guid: acb20c216f4a4cd4c94ed36bedfd3fab, type: 3}
+  - {fileID: 2800000, guid: cffff2d33602e574fb827f572289df31, type: 3}
+  - {fileID: 2800000, guid: b995ff4b33b84814598c89989ddfaa06, type: 3}
+  - {fileID: 2800000, guid: dbb5afa39306cbe4697e0a89689b7a63, type: 3}
+  _minNoiseBlend: 0.01
+  _maxNoiseBlend: 1

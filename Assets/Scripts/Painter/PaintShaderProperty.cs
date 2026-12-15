@@ -14,7 +14,11 @@ public static class PaintShaderProperty
     // 표면 (Paint Surface Shader Graph)
     public static readonly int DIRT_MASK_ID = Shader.PropertyToID("_DirtMask");
     public static readonly int NOISE_BLEND_ID = Shader.PropertyToID("_NoiseBlend");
+    public static readonly int DIRT_NOISE_ID = Shader.PropertyToID("_DirtNoise");
+    public static readonly int DIRT_COLOR_ID = Shader.PropertyToID("_DirtColor");
     public static readonly int DIRT_OFFSET_ID = Shader.PropertyToID("_DirtOffset");
+    public static readonly int DIRT_NOISE2_ID = Shader.PropertyToID("_DirtNoise2");
+    public static readonly int DIRT_COLOR2_ID = Shader.PropertyToID("_DirtColor2");
     public static readonly int DIRT_OFFSET2_ID = Shader.PropertyToID("_DirtOffset2");
     public static readonly int FLASH_AMOUNT_ID = Shader.PropertyToID("_FlashAmount");
 

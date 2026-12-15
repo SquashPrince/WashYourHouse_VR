@@ -20,6 +20,9 @@ public abstract class WaterSpray : MonoBehaviour
     public bool CanCleanFabric { get; private set; }
     public bool CanCleanGrime { get; private set; }
     public bool CanCleanPremium { get; private set; }
+    // 물줄기에 곱할 색. 효과가 남은 세제가 없으면 흰색(원래 물 색)
+    public Color SprayTintMin { get; private set; } = Color.white;
+    public Color SprayTintMax { get; private set; } = Color.white;
 
     // 끼운 파츠 중 가장 앞쪽 끝(노즐 > 랜스). 끼운 파츠가 없으면 이 오브젝트가 총구다
     protected Transform Muzzle => _tipMuzzle != null ? _tipMuzzle : transform;
@@ -35,7 +38,7 @@ public abstract class WaterSpray : MonoBehaviour
 
     public void AddPart(WashPart part)
     {
-        if(_parts.Contains(part)) return;
+        if (_parts.Contains(part)) return;
 
         _parts.Add(part);
         RefreshParts();
@@ -43,9 +46,24 @@ public abstract class WaterSpray : MonoBehaviour
 
     public void RemovePart(WashPart part)
     {
-        if(!_parts.Remove(part)) return;
+        if (!_parts.Remove(part)) return;
 
         RefreshParts();
+    }
+
+    // 분사하는 동안 총이 매 프레임 부른다. 끼운 세제를 줄이고, 다 쓴 세제가 생기면 배율을 다시 계산한다
+    public void Consume(float deltaTime)
+    {
+        bool hasEmptied = false;
+
+        foreach (WashPart part in _parts)
+        {
+            if (part.Tank == null) continue;
+
+            hasEmptied |= part.Tank.Consume(deltaTime);
+        }
+
+        if (hasEmptied) RefreshParts();
     }
 
     private void RefreshParts()
@@ -60,11 +78,15 @@ public abstract class WaterSpray : MonoBehaviour
         CanCleanGrime = false;
         CanCleanPremium = false;
 
+        SprayTintMin = SprayTintMax = Color.white;
+
         _tipMuzzle = null;
         int tipPriority = -1;
 
         foreach (WashPart part in _parts)
         {
+            if (!part.IsEffective) continue;
+
             SprayModifier modifier = part.Modifier;
 
             SpeedMultiplier *= modifier.Speed;
@@ -77,7 +99,13 @@ public abstract class WaterSpray : MonoBehaviour
             CanCleanGrime |= modifier.CanCleanGrime;
             CanCleanPremium |= modifier.CanCleanPremium;
 
-            if(part.Tip == null || part.TipPriority <= tipPriority) continue;
+            if(part.Tank != null)
+            {
+                SprayTintMin = part.Tank.SprayColorMin;
+                SprayTintMax = part.Tank.SprayColorMax;
+            }
+
+            if (part.Tip == null || part.TipPriority <= tipPriority) continue;
 
             _tipMuzzle = part.Tip;
             tipPriority = part.TipPriority;

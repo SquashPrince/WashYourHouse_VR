@@ -25,7 +25,11 @@ public class XRWashGun : MonoBehaviour
 
     private void Awake() => CacheComponent();
     private void OnDisable() => Grabbed(false);
-    private void Update() => UpdateHaptic();
+    private void Update()
+    {
+        ConsumeDetergent();
+        UpdateHaptic();
+    }
 
     public void Grabbed(bool value)
     {
@@ -53,6 +57,14 @@ public class XRWashGun : MonoBehaviour
         {
             _waterSpray.Stop();
         }
+    }
+
+    // 트리거를 당기는 동안 끼운 세제가 줄어든다
+    private void ConsumeDetergent()
+    {
+        if (!_isTriggered) return;
+
+        _waterSpray.Consume(Time.deltaTime);
     }
 
     private void UpdateHaptic()

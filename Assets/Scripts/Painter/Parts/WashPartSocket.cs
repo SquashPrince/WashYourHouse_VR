@@ -25,7 +25,7 @@ public class WashPartSocket : XRSocketInteractor
 
     public override bool CanHover(IXRHoverInteractable interactable)
     {
-        return base.CanHover(interactable) && IsAcceptable(interactable.transform);
+        return base.CanHover(interactable) && IsAcceptable(interactable.transform) && !IsHeldByOtherSocket(interactable);
     }
 
     public override bool CanSelect(IXRSelectInteractable interactable)
@@ -75,6 +75,20 @@ public class WashPartSocket : XRSocketInteractor
         if(!target.TryGetComponent(out WashPart part)) return false;
 
         return Array.IndexOf(_acceptTypes, part.Type) >= 0;
+    }
+
+    // 옆 칸 · 총처럼 다른 소켓에 이미 꽂힌 파츠인지. 이 소켓 범위에 겹쳐 있어도 Hover 하지 않아,
+    // 끼울 수 없다는 빨간 미리보기가 계속 뜨지 않게 한다. 손에 든 파츠는 그대로 Hover 한다
+    private bool IsHeldByOtherSocket(IXRHoverInteractable interactable)
+    {
+        if(interactable is not IXRSelectInteractable selectable) return false;
+
+        foreach (IXRSelectInteractor interactor in selectable.interactorsSelecting)
+        {
+            if(interactor is XRSocketInteractor && !ReferenceEquals(interactor, this)) return true;
+        }
+
+        return false;
     }
 
     // 끼운 파츠와 소켓 주인(총 · 랜스)의 충돌체가 서로 밀어내 떨리지 않게 한다

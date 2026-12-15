@@ -38,6 +38,8 @@ public class ParticleSprayCleaner : WaterSpray
     private float[] _baseConeAngles;
     private float[] _baseEmissionRates;
     private Vector3[] _baseShapeScales;
+    // 세제 색을 곱하기 전의 시작 색. 곱한 결과에 다시 곱해 점점 어두워지지 않도록 처음 값을 기준으로 쓴다
+    private ParticleSystem.MinMaxGradient[] _baseStartColors;
 
     private void Awake()
     {
@@ -117,7 +119,29 @@ public class ParticleSprayCleaner : WaterSpray
             // 확산 노즐 : 좌우(X)로만 넓혀 부채꼴처럼 퍼지게 한다
             Vector3 scale = _baseShapeScales[i];
             shape.scale = new Vector3(scale.x * Aspect, scale.y, scale.z);
+
+            main.startColor = TintColor(_baseStartColors[i], SprayTintMin, SprayTintMax);
         }
+    }
+
+    // 시작 색에 두 물줄기 색을 곱해, 파티클마다 두 색 사이에서 무작위로 물들게 한다.
+    // 단색 · 두 색 사이 무작위 모드만 곱하고, 그라디언트 모드는 그대로 둔다
+    private static ParticleSystem.MinMaxGradient TintColor(ParticleSystem.MinMaxGradient baseColor, Color tintMin, Color tintMax)
+    {
+        switch(baseColor.mode)
+        {
+            case ParticleSystemGradientMode.Color:
+                baseColor = new ParticleSystem.MinMaxGradient(baseColor.color * tintMin, baseColor.color * tintMax);
+                break;
+
+            case ParticleSystemGradientMode.TwoColors:
+                baseColor = new ParticleSystem.MinMaxGradient(baseColor.colorMin * tintMin, baseColor.colorMax * tintMax);
+                break;
+            default:
+                break;
+        }
+
+        return baseColor;
     }
 
     // 끼운 파츠의 끝이 있으면 그 위치 · 방향으로 옮기고, 없으면 처음 자리(총 기본 총구)로 돌아간다.
@@ -186,12 +210,15 @@ public class ParticleSprayCleaner : WaterSpray
         _baseConeAngles = new float[_shapedParticles.Length];
         _baseEmissionRates = new float[_shapedParticles.Length];
         _baseShapeScales = new Vector3[_shapedParticles.Length];
+        _baseStartColors = new ParticleSystem.MinMaxGradient[_shapedParticles.Length];
+
         for (int i = 0; i < _shapedParticles.Length; i++)
         {
             _baseSpeedMultipliers[i] = _shapedParticles[i].main.startSpeedMultiplier;
             _baseConeAngles[i] = _shapedParticles[i].shape.angle;
             _baseEmissionRates[i] = _shapedParticles[i].emission.rateOverTimeMultiplier;
             _baseShapeScales[i] = _shapedParticles[i].shape.scale;
+            _baseStartColors[i] = _shapedParticles[i].main.startColor;
         }
 
         // 최상위에 파티클이 없는 이펙트도 있으므로 아래의 파티클을 모두 모아 함께 재생한다.

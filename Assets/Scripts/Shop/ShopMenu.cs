@@ -50,7 +50,8 @@ public class ShopMenu : MonoBehaviour
         if (_purchased.Contains(item)) return;
         if (!_wallet.TrySpend(item.Price)) return;
 
-        _purchased.Add(item);
+        // 소모품은 구매 완료로 잠그지 않아 다시 살 수 있다
+        if (!item.IsConsumable) _purchased.Add(item);
         Refresh();
 
         _deliverySpot.Deliver(item);

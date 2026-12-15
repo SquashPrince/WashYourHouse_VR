@@ -60,6 +60,11 @@ MeshRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 2
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -81,9 +86,12 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!64 &1000000000000000005
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -119,8 +127,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Paintable
   _settings: {fileID: 11400000, guid: 8c26ff193502a3b4888b69111f8629f4, type: 2}
-  _displayName: Ã¢¹®
+  _dirtStyle: {fileID: 11400000, guid: 088228626267c0842ae4a86cb46bebc2, type: 2}
+  _displayName: 
   _cleanPercent: 0.85
   _reachableRatio: 1
   _currentClean: 0
   _surfaceType: 0
+  _sizeCategory: 0

@@ -9,6 +9,8 @@ public class ShopItemButton : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _nameLabel;
     [SerializeField] private TextMeshProUGUI _priceLabel;
     [SerializeField] private TextMeshProUGUI _descriptionLabel;
+    [Tooltip("소모품(세제)에만 켜는 \"재구매 가능\" 표시")]
+    [SerializeField] private TextMeshProUGUI _consumableLabel;
     [SerializeField] private Image _iconImage;
 
     // 살 수 있음 / 돈 부족 / 이미 삼 을 가격 글자색과 아이콘 밝기로 구분한다
@@ -32,6 +34,7 @@ public class ShopItemButton : MonoBehaviour
         _priceLabel.text = $"{_item.Price} G";
         _descriptionLabel.text = _item.Description;
         _iconImage.sprite = _item.Icon;
+        _consumableLabel.gameObject.SetActive(_item.IsConsumable);
 
         BindClickEvent();
     }
@@ -53,8 +56,9 @@ public class ShopItemButton : MonoBehaviour
         }
         else
         {
-            // 얼마가 필요한지 보이도록 가격은 남기고 부족하다는 표시만 붙인다
-            _priceLabel.text = $"{_item.Price} G  잔액 부족";
+            // 얼마가 필요한지 보이도록 위에 작은 구매 불가, 아래에 가격을 두 줄로 보여 준다.
+            // Auto Size 로 글자가 줄어도 같은 비율을 유지하도록 크기를 % 로 준다 (최대 16pt 일 때 12pt)
+            _priceLabel.text = $"<size=75%>구매 불가</size>\n{_item.Price} G";
             _priceLabel.color = _shortColor;
         }
     }

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b7777130ceb8cf44af628e7a06ea204, type: 3}
+  m_Name: DirtStyle_Furniture
+  m_EditorClassIdentifier: Assembly-CSharp::DirtStyle
+  _dirtColors:
+  - {r: 0.49411765, g: 0.44705883, b: 0.38431373, a: 1}
+  - {r: 0.43137255, g: 0.39215687, b: 0.33333334, a: 1}
+  - {r: 0.56078434, g: 0.50980395, b: 0.4392157, a: 1}
+  - {r: 0.37254903, g: 0.34117648, b: 0.29411766, a: 1}
+  - {r: 0.5411765, g: 0.3529412, b: 0.26666668, a: 1}
+  - {r: 0.41960785, g: 0.4392157, b: 0.3764706, a: 1}
+  _dirtNoises:
+  - {fileID: 2800000, guid: f553915ea48104b4892aef77c4848ac5, type: 3}
+  - {fileID: 2800000, guid: 64a87819ee5c0454faa2e37eefde6e56, type: 3}
+  - {fileID: 2800000, guid: 24923b545b5202648bb1e2e5ccf26ce5, type: 3}
+  - {fileID: 2800000, guid: acb20c216f4a4cd4c94ed36bedfd3fab, type: 3}
+  _minNoiseBlend: 0.01
+  _maxNoiseBlend: 1
