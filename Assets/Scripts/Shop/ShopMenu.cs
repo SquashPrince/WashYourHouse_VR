@@ -38,7 +38,7 @@ public class ShopMenu : MonoBehaviour
 
     private void Open()
     {
-        PlaceInFrontOfHead();
+        PanelPlacement.PlaceInFrontOfHead(_panel.transform, _head, _distance, _heightOffset);
         Refresh();
         _panel.SetActive(true);
     }
@@ -80,16 +80,6 @@ public class ShopMenu : MonoBehaviour
 
         BindWalletEvent();
         Close();
-    }
-
-    private void PlaceInFrontOfHead()
-    {
-        Vector3 forward = Vector3.ProjectOnPlane(_head.forward, Vector3.up);
-        if(forward.sqrMagnitude < 0.0001f) forward = Vector3.ProjectOnPlane(_head.up, Vector3.up);
-        forward.Normalize();
-
-        _panel.transform.position = _head.position + forward * _distance + Vector3.up * _heightOffset;
-        _panel.transform.rotation = Quaternion.LookRotation(forward, Vector3.up);
     }
 
     private void BindToggleActionEvent()

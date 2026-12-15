@@ -13,6 +13,10 @@ public class SettingsMenu : MonoBehaviour
     [SerializeField] private Slider _volumeSlider;
     [SerializeField] private Toggle _smoothTurnToggle;
     [SerializeField] private Toggle _vignetteToggle;
+    [SerializeField] private Button _tutorialButton;
+
+    [Header("Tutorial")]
+    [SerializeField] private TutorialPanel _tutorialPanel;
 
     [Header("Placement")]
     [SerializeField] private float _distance = 0.8f;
@@ -40,7 +44,7 @@ public class SettingsMenu : MonoBehaviour
 
     private void Open()
     {
-        PlaceInFrontOfHead();
+        PanelPlacement.PlaceInFrontOfHead(_panel.transform, _head, _distance, _heightOffset);
         SyncUI();
         _panel.SetActive(true);
     }
@@ -49,16 +53,6 @@ public class SettingsMenu : MonoBehaviour
     {
         _panel.SetActive(false);
         GameSettings.Save();
-    }
-
-    private void PlaceInFrontOfHead()
-    {
-        Vector3 forward = Vector3.ProjectOnPlane(_head.forward, Vector3.up);
-        if(forward.sqrMagnitude < 0.0001f) forward = Vector3.ProjectOnPlane(_head.up, Vector3.up);
-        forward.Normalize();
-
-        _panel.transform.position = _head.position + forward * _distance + Vector3.up * _heightOffset;
-        _panel.transform.rotation = Quaternion.LookRotation(forward, Vector3.up);
     }
 
     private void SyncUI()
@@ -76,6 +70,13 @@ public class SettingsMenu : MonoBehaviour
     private void OnSmoothTurnChanged(bool isOn) => GameSettings.UseSmoothTurn = isOn;
 
     private void OnVignetteChanged(bool isOn) => GameSettings.UseVignette = isOn;
+
+    // 설정창을 닫고 튜토리얼을 첫 장부터 다시 띄운다
+    private void OnTutorialClicked()
+    {
+        Close();
+        _tutorialPanel.Open();
+    }
 
     private void Init()
     {
@@ -102,6 +103,7 @@ public class SettingsMenu : MonoBehaviour
         _volumeSlider.onValueChanged.AddListener(OnVolumeChanged);
         _smoothTurnToggle.onValueChanged.AddListener(OnSmoothTurnChanged);
         _vignetteToggle.onValueChanged.AddListener(OnVignetteChanged);
+        _tutorialButton.onClick.AddListener(OnTutorialClicked);
     }
 
     private void UnbindUIEvent()
@@ -110,5 +112,6 @@ public class SettingsMenu : MonoBehaviour
         _volumeSlider.onValueChanged.RemoveListener(OnVolumeChanged);
         _smoothTurnToggle.onValueChanged.RemoveListener(OnSmoothTurnChanged);
         _vignetteToggle.onValueChanged.RemoveListener(OnVignetteChanged);
+        _tutorialButton.onClick.RemoveListener(OnTutorialClicked);
     }
 }
