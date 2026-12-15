@@ -5,10 +5,10 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 // 택배 상자. 잡으면 사라지고 그 자리에 품목이 나오며, 잡고 있던 손이 품목을 이어서 쥔다
-[RequireComponent(typeof(XRGrabInteractable))]
+[RequireComponent(typeof(XRSimpleInteractable))]
 public class DeliveryBox : MonoBehaviour
 {
-    private XRGrabInteractable _grabInteractable;
+    private XRSimpleInteractable _simpleInteractable;
     private ShopItem _item;
     private DeliverySpot _spot;
     private bool _isOpened;
@@ -17,9 +17,9 @@ public class DeliveryBox : MonoBehaviour
 
     private void Awake() => CacheComponent();
 
-    private void OnEnable() => BindGrabEvent();
+    private void OnEnable() => BindSelectEvent();
 
-    private void OnDisable() => UnbindGrabEvent();
+    private void OnDisable() => UnbindSelectEvent();
 
     public void Init(ShopItem item, DeliverySpot spot)
     {
@@ -27,7 +27,7 @@ public class DeliveryBox : MonoBehaviour
         _spot = spot;
     }
 
-    private void OnGrabbed(SelectEnterEventArgs args)
+    private void OnSelected(SelectEnterEventArgs args)
     {
         if(_isOpened) return;
 
@@ -40,27 +40,26 @@ public class DeliveryBox : MonoBehaviour
     {
         yield return null;
 
-        GameObject unpacked = _spot.Unpack(_item, transform.position, transform.rotation);
+        _spot.Unpack(_item, transform.position, transform.rotation);
 
-        if(_grabInteractable.isSelected) manager.SelectExit(interactor, _grabInteractable);
-        if(unpacked.TryGetComponent(out IXRSelectInteractable unpackedInteractable)) manager.SelectEnter(interactor, unpackedInteractable);
+        if (_simpleInteractable.isSelected) manager.SelectExit(interactor, _simpleInteractable);
 
         Destroy(gameObject);
     }
 
     private void CacheComponent()
     {
-        _grabInteractable = GetComponent<XRGrabInteractable>();
+        _simpleInteractable = GetComponent<XRSimpleInteractable>();
     }
 
-    private void BindGrabEvent()
+    private void BindSelectEvent()
     {
-        UnbindGrabEvent();
-        _grabInteractable.selectEntered.AddListener(OnGrabbed);
+        UnbindSelectEvent();
+        _simpleInteractable.selectEntered.AddListener(OnSelected);
     }
 
-    private void UnbindGrabEvent()
+    private void UnbindSelectEvent()
     {
-        _grabInteractable.selectEntered.RemoveListener(OnGrabbed);
+        _simpleInteractable.selectEntered.RemoveListener(OnSelected);
     }
 }

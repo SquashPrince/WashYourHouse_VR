@@ -3360,13 +3360,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3580636225499008966}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: -0.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7026432942978491844}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1 &4482791012679832535
 GameObject:
   m_ObjectHideFlags: 0
@@ -3617,8 +3617,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DetergentTank
   _capacity: 30
   _liquidRenderer: {fileID: 8138996582229798745}
-  _emptyHeight: -0.05
-  _fullHeight: 0.05
+  _sprayTintStrength: 0.85
 --- !u!1 &4552032475442916288
 GameObject:
   m_ObjectHideFlags: 0
@@ -6587,6 +6586,7 @@ GameObject:
   - component: {fileID: 8138996582229798745}
   - component: {fileID: 1067680114616695340}
   - component: {fileID: 2401707646320783669}
+  - component: {fileID: 3784219304920312596}
   m_Layer: 6
   m_Name: Liquid
   m_TagString: Untagged
@@ -8031,3 +8031,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8642019558959335396}
   m_Mesh: {fileID: 0}
+--- !u!114 &3784219304920312596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8642019558959335396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c0e69d439885444c94a0ffcaa7612d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LiquidWobble
+  _maxWobble: 1
+  _wobbleSpeed: 1
+  _recovery: 1

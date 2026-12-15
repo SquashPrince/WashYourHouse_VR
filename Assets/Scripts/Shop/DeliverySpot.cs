@@ -17,6 +17,8 @@ public class DeliverySpot : MonoBehaviour
     [SerializeField, Min(1)] private int _columns = 3;
     [Tooltip("상자 사이 간격(m)")]
     [SerializeField] private float _spacing = 0.5f;
+    [Tooltip("거름망이 돌려보낸 물건을 배달 칸에서 얼마나 위에 놓을지(m). 바닥에 박히지 않고 떨어져 놓이게 한다")]
+    [SerializeField, Min(0f)] private float _receiveHeight = 0.3f;
 
     private int _deliveredCount;
 
@@ -42,6 +44,22 @@ public class DeliverySpot : MonoBehaviour
 
         AttachHoverInfo(unpacked, item);
         return unpacked;
+    }
+
+    // 거름망(ItemBugCatcher)이 받은 물건을 다음 배달 칸 위에 다시 놓는다. 떨어지던 속도는 없앤다
+    public void Receive(Rigidbody body)
+    {
+        Vector3 position = GetSlotPosition(_deliveredCount) + Vector3.up * _receiveHeight;
+
+        if(!body.isKinematic)
+        {
+            body.linearVelocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+        }
+
+        body.transform.SetPositionAndRotation(position, transform.rotation);
+
+        _deliveredCount++;
     }
 
     private void AttachHoverInfo(GameObject target, ShopItem item)
