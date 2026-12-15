@@ -7,6 +7,10 @@
 - 기기 : Meta Quest 3S (Quest Link)
 - 씬 : `Assets/Scenes/SimlpeGameScene.unity`
 
+## 특이사항
+
+`평가로 제출하게 될지 몰라서 깃허브에는 중간부터 올리게 되었습니다.`
+
 ## 조작
 
 | 입력 | 동작 |
