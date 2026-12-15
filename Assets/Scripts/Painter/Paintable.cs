@@ -33,10 +33,14 @@ public class Paintable : MonoBehaviour
     private float _progressCheckCurrent;
     private float _startAverage;
 
+    // 구역(CleanZone)이 실행 시 붙이는 번호 · 묶음 이름. 비어 있으면 _displayName 을 쓴다
+    private string _label;
+
     public RenderTexture Mask => _mask;
     public float Progress => _currentClean;
     public float CleanPercent => _cleanPercent;
-    public string DisplayName => _displayName;
+    public string DisplayName => string.IsNullOrEmpty(_label) ? _displayName : _label;
+    public string BaseName => _displayName;
     public bool IsCleanClear => _currentClean >= _cleanPercent;
     public SurfaceType SurfaceType => _surfaceType;
     public SizeCategory SizeCategory => _sizeCategory;
@@ -107,6 +111,8 @@ public class Paintable : MonoBehaviour
     }
 
     // 오염 발광 세기 (0 ~ 1). 오염이 남은 부분만 빛난다
+    public void SetLabel(string label) => _label = label;
+
     public void SetGlowIntensity(float intensity)
     {
         foreach (Material subMat in _surfaceMaterials)
